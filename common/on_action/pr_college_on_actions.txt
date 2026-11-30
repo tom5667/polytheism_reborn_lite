@@ -22,6 +22,12 @@ yearly_global_pulse = {
 	}
 }
 
+on_faith_created = {
+	on_actions = {
+		pr_college_on_faith_created
+	}
+}
+
 # Option 1 (#76): root = the character about to die, before succession (vanilla death.txt:1).
 # Only for a Roman head of faith whose elected title has no current heir, i.e. no candidate the
 # engine accepts (a head stuck in a protected realm).
@@ -72,7 +78,7 @@ pr_college_cornelia_on_death = {
 # Option 1 (#76): no root (vanilla yearly_on_actions.txt:2). Remembers the election leader for the safety net.
 pr_college_yearly = {
 	effect = {
-		faith:roman_polytheism.religious_head_title ?= {
+		title:d_pontifex_polytheistic = {
 			pr_college_remember_leader_effect = yes
 		}
 		# Step 1 (#76): fill empty seats (AI head) or co-opt pontifical seats empty for a year (player head)
@@ -82,7 +88,8 @@ pr_college_yearly = {
 		# Storyline "Rome and Constantinople" (Lex Cornelia): may start once the Lex Ogulnia has passed
 		pr_college_cornelia_yearly_effect = yes
 		# Also catches seat holders from before 2026-10-20 that still carry the cardinal flag
-		faith:roman_polytheism = {
+		pr_college_save_faith_effect = yes
+		scope:pr_college_faith = {
 			every_clerical_elector_title = {
 				holder ?= { pr_college_seat_holder_cleanup_effect = yes }
 			}
@@ -96,7 +103,7 @@ pr_college_yearly = {
 # comes from pr_college_* in pr_flavorization.txt. Delayed a day, so vanilla's handling of this transfer is done.
 pr_college_on_seat_gained = {
 	trigger = {
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		clerical_elector_title ?= scope:title
 	}
 	on_actions = {
@@ -107,7 +114,7 @@ pr_college_on_seat_gained = {
 
 pr_college_seat_cleanup = {
 	trigger = {
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		exists = clerical_elector_title
 	}
 	effect = {
@@ -159,7 +166,7 @@ pr_college_on_title_gain = {
 # up through the faith view gets the first empty pontifical seat.
 pr_college_head_seat = {
 	trigger = {
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		faith = { religious_head ?= root }
 	}
 	effect = {
@@ -202,7 +209,7 @@ pr_college_female_head = {
 	trigger = {
 		is_female = yes
 		is_ai = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		faith = { religious_head ?= root }
 		NOT = { exists = global_var:pr_college_open_to_women }
 	}
@@ -229,5 +236,84 @@ pr_college_make_head_independent = {
 			debug_log_scopes = yes
 		}
 		pr_college_head_independent_effect = yes
+	}
+}
+
+# Root = a new faith (vanilla religion_on_actions.txt: scope:founder may be absent, scope:old_faith = the founder's old faith,
+# scope:diverged = a rite that drifted too far). The College follows the reform (decided 2026-11-30) when the Pontifex
+# Maximus or an independent king or emperor reforms the College faith into a Roman faith with a spiritual head and follows
+# it himself (pr_college_reformer_takes_college_trigger), a day later so vanilla's own on_faith_created
+# (pam_seed_cardinals_effect) has run first. A reform by anyone else leaves the College where it is; the new faith inherits
+# the clerical electors doctrine (has_clerical_electors is available on create to a faith that had it) and loses it again,
+# so it has no empty College.
+pr_college_on_faith_created = {
+	trigger = {
+		religion = religion:roman_religion
+		exists = scope:old_faith
+		scope:old_faith = { pr_college_faith_trigger = yes }
+		NOT = { scope:diverged ?= yes }
+	}
+	effect = {
+		if = {
+			limit = {
+				has_doctrine = doctrine_spiritual_head
+				scope:founder ?= {
+					faith = root
+					pr_college_reformer_takes_college_trigger = yes
+				}
+			}
+			set_variable = {
+				name = pr_college_reform_from
+				value = scope:old_faith
+				days = 5
+			}
+			set_variable = {
+				name = pr_college_reformer
+				value = scope:founder
+				days = 5
+			}
+		}
+		else_if = {
+			limit = { has_doctrine = special_doctrine_has_clerical_electors }
+			remove_doctrine = special_doctrine_has_clerical_electors
+		}
+	}
+	on_actions = {
+		delay = { days = 1 }
+		pr_college_reform_move
+	}
+}
+
+# Root = the reformed faith, a day after pr_college_on_faith_created. Checks again that the reformer still follows this
+# faith and may take the College along, and that the College has not moved elsewhere in the meantime. If not (the reformer
+# died or lost his crown within the day), the faith loses the inherited clerical electors doctrine (review 2026-11-30).
+pr_college_reform_move = {
+	trigger = {
+		exists = var:pr_college_reform_from
+	}
+	effect = {
+		if = {
+			limit = {
+				var:pr_college_reform_from = { pr_college_faith_trigger = yes }
+				exists = var:pr_college_reformer
+				var:pr_college_reformer = {
+					faith = root
+					pr_college_reformer_takes_college_trigger = yes
+				}
+			}
+			pr_college_move_to_faith_effect = yes
+		}
+		else_if = {
+			limit = {
+				NOT = { pr_college_faith_trigger = yes }
+				has_doctrine = special_doctrine_has_clerical_electors
+			}
+			remove_doctrine = special_doctrine_has_clerical_electors
+		}
+		remove_variable = pr_college_reform_from
+		if = {
+			limit = { exists = var:pr_college_reformer }
+			remove_variable = pr_college_reformer
+		}
 	}
 }

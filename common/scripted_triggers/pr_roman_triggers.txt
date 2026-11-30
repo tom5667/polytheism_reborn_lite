@@ -115,6 +115,42 @@ pr_is_cultus_deorum_faith_trigger = {
 	NOT = { this = faith:etruscan_polytheism }
 }
 
+# College of Pontiffs (#76): the faith that holds the College. Cultus Deorum, until the Pontifex Maximus or an independent
+# king or emperor reforms it and takes the College into the reformed faith (decided 2026-11-30, pr_college_move_to_faith_effect). A reformed faith gets
+# a generated key, so "the College faith" is never faith:roman_polytheism; that faith only stays the place where the
+# College's state variables are kept. Without global_var:pr_college_faith (saves from before 2026-11-30) it is Cultus Deorum.
+# Faith scope.
+pr_college_faith_trigger = {
+	OR = {
+		AND = {
+			exists = global_var:pr_college_faith
+			this = global_var:pr_college_faith
+		}
+		AND = {
+			NOT = { exists = global_var:pr_college_faith }
+			this = faith:roman_polytheism
+		}
+	}
+}
+# Any scope with a faith (character, county).
+pr_has_college_faith_trigger = {
+	faith = { pr_college_faith_trigger = yes }
+}
+
+# Character scope: the founder of a new Roman faith who takes the College along when he reforms the College faith
+# (decided 2026-11-30): the Pontifex Maximus, or an independent king or emperor (a player emperor must be able to reform
+# without losing the College; the landless Pontifex Maximus then follows him into the new faith).
+pr_college_reformer_takes_college_trigger = {
+	is_alive = yes
+	OR = {
+		has_title = title:d_pontifex_polytheistic
+		AND = {
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom
+		}
+	}
+}
+
 # Override of the vanilla 1.20 trigger (common/scripted_triggers/00_major_decision_triggers.txt) with one PR line,
 # so restore_roman_empire_decision itself stays vanilla. Re-copy on game updates (#167).
 restore_roman_empire_decision_religion_culture_trigger = {
@@ -232,7 +268,7 @@ pr_college_has_empty_minor_seat_trigger = {
 # gens in the same college (Dio 39.17).
 pr_college_can_receive_seat_trigger = {
 	is_alive = yes
-	faith = faith:roman_polytheism
+	pr_has_college_faith_trigger = yes
 	is_adult = yes
 	# Men only (decided 2026-11-02): pontifices, rex sacrorum and flamines were men; women served as Vestals and as
 	# flaminica beside a flamen. The Roman religion allows female clergy (doctrine_clerical_gender_either, for the
@@ -377,7 +413,7 @@ pr_portrait_mithras_pater_trigger = {
 pr_college_ogulnia_ruler_trigger = {
 	is_ruler = yes
 	is_landed = yes
-	faith = faith:roman_polytheism
+	pr_has_college_faith_trigger = yes
 	NOT = { government_has_flag = government_is_theocracy }
 	pr_college_realm_roman_counties_value >= 8
 	pr_college_realm_roman_share_value >= 50
@@ -401,14 +437,14 @@ pr_college_ogulnia_has_founder_trigger = {
 pr_college_ogulnia_ruler_still_valid_trigger = {
 	is_alive = yes
 	is_landed = yes
-	faith = faith:roman_polytheism
+	pr_has_college_faith_trigger = yes
 	NOT = { government_has_flag = government_is_theocracy }
 	pr_college_ogulnia_has_founder_trigger = yes
 }
 
 # Global: the College the storyline is about exists: a Pontifex Maximus and at least one founding pontifex (seats 1-5).
 pr_college_ogulnia_college_ready_trigger = {
-	exists = faith:roman_polytheism.religious_head
+	exists = title:d_pontifex_polytheistic.holder
 	OR = {
 		exists = title:d_pr_pontifical_seat_1.holder
 		exists = title:d_pr_pontifical_seat_2.holder
@@ -424,7 +460,7 @@ pr_college_ogulnia_college_ready_trigger = {
 pr_college_cornelia_ruler_trigger = {
 	is_ruler = yes
 	is_landed = yes
-	faith = faith:roman_polytheism
+	pr_has_college_faith_trigger = yes
 	NOT = { government_has_flag = government_is_theocracy }
 	highest_held_title_tier >= tier_kingdom
 	pr_college_realm_roman_counties_value >= 8
@@ -453,7 +489,7 @@ pr_college_cornelia_has_pontifex_trigger = {
 pr_college_cornelia_ruler_still_valid_trigger = {
 	is_alive = yes
 	is_landed = yes
-	faith = faith:roman_polytheism
+	pr_has_college_faith_trigger = yes
 	NOT = { government_has_flag = government_is_theocracy }
 	pr_college_cornelia_has_pontifex_trigger = yes
 }
@@ -462,7 +498,7 @@ pr_college_cornelia_ruler_still_valid_trigger = {
 pr_college_cornelia_college_ready_trigger = {
 	exists = global_var:pr_college_lex_ogulnia
 	NOT = { exists = global_var:pr_college_ogulnia_gradual } # the College is still filling seats 6-9 (review 2026-10-31)
-	exists = faith:roman_polytheism.religious_head
+	exists = title:d_pontifex_polytheistic.holder
 }
 
 # Character or county scope: belongs to the Church of Rome. Before the Great Schism that is christian_faith with one of

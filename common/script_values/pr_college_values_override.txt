@@ -1,0 +1,32 @@
+﻿# Override of vanilla root_faith_clergy_gender_female_chance (common/script_values/01_dynamic_values.txt, CK3 1.21.0.3).
+# Whole vanilla block copied unchanged; only the PR (#76) branch is added. When vanilla creates a new head for the College
+# faith (faith_creation.0012, a new character when the ruler has no clergy, chaplain or theocratic vassal of his rite), the
+# Pontifex Maximus is a man (decided 2026-11-12): the Roman faith allows female clergy for the Vestals, so vanilla made a
+# woman half of the time, and pr_college_female_head only replaced her a day later (Test 2026-11-30). Only while the
+# College faith has no head, so other Roman clergy keep vanilla's chance.
+# Re-copy from vanilla after every CK3 update (see Rules/game_update_rules.md and database_conflicts.log).
+root_faith_clergy_gender_female_chance = {
+	if = {
+		limit = {
+			root.rite = { rite_has_parameter = clergy_must_be_male }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			root.rite = { rite_has_parameter = clergy_must_be_female }
+		}
+		add =  100
+	}
+	else_if = { # PR (#76): a new Pontifex Maximus is a man
+		limit = {
+			root.faith = { pr_college_faith_trigger = yes }
+			NOT = { exists = root.faith.religious_head }
+			NOT = { exists = global_var:pr_college_open_to_women }
+		}
+		add = 0
+	}
+	else = {
+	 	add = 50
+	}
+}

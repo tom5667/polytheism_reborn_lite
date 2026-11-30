@@ -1,6 +1,6 @@
 ﻿# College of Pontiffs (#76): storyline "The New Believers", towards the Lex Ogulnia (5 to 9 pontifical seats).
 # Design: chronicle/decisions_log.md (2026-10-20 and 2026-10-22); sources: resource/college_laws_research.md.
-# State on faith:roman_polytheism: pr_college_ogulnia_active (the ruler who has the storyline, 5 years; 10 after a veto),
+# State on faith:roman_polytheism (also after a reform moved the College, 2026-11-30): pr_college_ogulnia_active (the ruler who has the storyline, 5 years; 10 after a veto),
 # pr_college_ogulnia_cooldown (after a refusal 10 years, after a collapsed petition 5), pr_college_ogulnia_refusals
 # (count; every refusal costs support in later votes, the story returns harder).
 # State on the ruler: pr_college_ogulnia_convert (the petitioner), pr_college_ogulnia_support (10/15/25, from the
@@ -107,7 +107,7 @@ pr_college_ogulnia_find_convert_effect = {
 				age = { 28 45 }
 				gender_female_chance = 0
 				trait = education_diplomacy_3
-				faith = faith:roman_polytheism
+				faith = scope:pr_ogulnia_ruler.faith
 				culture = scope:pr_ogulnia_ruler.culture
 				dynasty = generate
 				diplomacy = { 10 16 }
@@ -259,7 +259,7 @@ pr_college_ogulnia_pass_effect = {
 		pr_college_ogulnia_founders_opinion_effect = { MODIFIER = pr_college_founders_slighted_opinion }
 		hidden_effect = {
 			# A Pontifex Maximus waiting for a seat takes one before the new seats are filled (decided 2026-10-31)
-			faith:roman_polytheism.religious_head ?= { pr_college_head_seat_effect = yes }
+			title:d_pontifex_polytheistic.holder ?= { pr_college_head_seat_effect = yes }
 			# The ruler does not co-opt himself through his own law (review 2026-10-31)
 			add_character_flag = pr_college_coopt_excluded
 			if = {

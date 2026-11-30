@@ -551,7 +551,7 @@ pr_college.0105 = {
 	trigger = {
 		is_alive = yes
 		is_landed = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		NOT = { government_has_flag = government_is_theocracy }
 	}
 
@@ -1354,7 +1354,7 @@ pr_college.0205 = {
 	trigger = {
 		is_alive = yes
 		is_landed = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		NOT = { government_has_flag = government_is_theocracy }
 		exists = var:pr_college_cornelia_angry_church
 	}

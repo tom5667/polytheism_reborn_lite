@@ -930,7 +930,7 @@ types CardinalWindow
 			# (Rules/game_update_rules.md).
 			button_situation_banner = {
 				datacontext = "[GetSituation( 'the_christian_church' )]"
-				visible = "[And( Situation.IsValid, Not( ObjectsEqual( CardinalsWindow.GetFaith.Self, GetFaithByKey('roman_polytheism').Self ) ) )]"
+				visible = "[And( Situation.IsValid, Not( ObjectsEqual( CardinalsWindow.GetFaith.GetReligiousHeadTitle.Self, GetTitleByKey( 'd_pontifex_polytheistic' ).Self ) ) )]"
 				parentanchor = top|right
 				position = { -5 5 }
 				size = { 70 70 }
@@ -1173,7 +1173,7 @@ types CardinalWindow
 			### PR (#76): members of the Roman College without a vote (flamines minores, flamen Augustalis).
 			### A collapsible strip of small portraits, one per seat, closed by default, so the voter list keeps its room.
 			vbox = {
-				visible = "[ObjectsEqual( CardinalsWindow.GetFaith.Self, GetFaithByKey('roman_polytheism').Self )]"
+				visible = "[ObjectsEqual( CardinalsWindow.GetFaith.GetReligiousHeadTitle.Self, GetTitleByKey( 'd_pontifex_polytheistic' ).Self )]"
 				layoutpolicy_horizontal = expanding
 				margin_left = 10
 				spacing = 4

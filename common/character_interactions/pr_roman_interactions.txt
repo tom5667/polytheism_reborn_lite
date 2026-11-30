@@ -20,7 +20,7 @@ pr_college_appoint_interaction = {
 
 	is_available = {
 		has_pam_dlc_trigger = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		faith = { religious_head ?= prev }
 	}
 
@@ -186,7 +186,7 @@ pr_college_appoint_minor_interaction = {
 
 	is_available = {
 		has_pam_dlc_trigger = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		faith = { religious_head ?= prev }
 	}
 
@@ -365,7 +365,7 @@ pr_college_nominate_interaction = {
 
 	is_available = {
 		has_pam_dlc_trigger = yes
-		faith = faith:roman_polytheism
+		pr_has_college_faith_trigger = yes
 		faith = { religious_head ?= prev }
 	}
 
