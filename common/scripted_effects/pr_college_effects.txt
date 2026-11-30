@@ -16,6 +16,97 @@ pr_college_seat_holder_cleanup_effect = {
 	}
 }
 
+# Global: saves the faith that holds the College as scope:pr_college_faith (see pr_college_faith_trigger).
+pr_college_save_faith_effect = {
+	if = {
+		limit = { exists = global_var:pr_college_faith }
+		global_var:pr_college_faith = { save_scope_as = pr_college_faith }
+	}
+	else = {
+		faith:roman_polytheism = { save_scope_as = pr_college_faith }
+	}
+}
+
+# Faith scope: the Roman faith that gets the College of Pontiffs (decided 2026-11-30: the College follows the reform of
+# the Pontifex Maximus or an independent king or emperor). Called when one of them reforms the College faith
+# (pr_college_on_faith_created, pr_college_reformer_takes_college_trigger) and when another
+# Roman faith restores the High Priesthood while the title is free (pr_roman.0200). Moves the clerical electors doctrine,
+# the head-of-faith title d_pontifex_polytheistic and every College seat, whose holders take the new faith, the way
+# vanilla moves the College of Cardinals at the Great Schism (pam_effects.txt, pam_great_schism: holders converted,
+# add_clerical_elector on each seat, remove_doctrine on the old faith).
+pr_college_move_to_faith_effect = {
+	save_scope_as = pr_college_new_faith
+	pr_college_save_faith_effect = yes
+	# First the doctrine: vanilla's on_rite_change destroys a clerical elector seat whose holder takes a rite without
+	# has_clerical_electors (religion_on_actions.txt, pam_destroy_cardinal_title_effect; review 2026-11-30)
+	if = {
+		limit = { NOT = { has_doctrine = special_doctrine_has_clerical_electors } }
+		add_doctrine = special_doctrine_has_clerical_electors
+	}
+	if = {
+		limit = { NOT = { scope:pr_college_faith = scope:pr_college_new_faith } }
+		if = {
+			limit = { debug_only = yes }
+			debug_log = "PR College (#76): the College moves to another Roman faith (scope pr_college_new_faith)"
+			debug_log_scopes = yes
+		}
+		scope:pr_college_faith = {
+			every_clerical_elector_title = { add_to_temporary_list = pr_college_moving_electors }
+		}
+		# The seats without a vote are not clerical electors; their holders take the new faith as well
+		title:d_pr_flamen_carmentalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_cerialis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_floralis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_furrinalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_pomonalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_portunalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_volcanalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_volturnalis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_falacer = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_palatualis = { add_to_temporary_list = pr_college_moving_seats }
+		title:d_pr_flamen_augustalis = { add_to_temporary_list = pr_college_moving_seats }
+		every_in_list = {
+			list = pr_college_moving_electors
+			add_clerical_elector = scope:pr_college_new_faith
+			holder ?= {
+				if = {
+					limit = { NOT = { faith = scope:pr_college_new_faith } }
+					set_character_faith = scope:pr_college_new_faith
+				}
+			}
+		}
+		every_in_list = {
+			list = pr_college_moving_seats
+			holder ?= {
+				if = {
+					limit = { NOT = { faith = scope:pr_college_new_faith } }
+					set_character_faith = scope:pr_college_new_faith
+				}
+			}
+		}
+		title:d_pontifex_polytheistic.holder ?= {
+			if = {
+				limit = { NOT = { faith = scope:pr_college_new_faith } }
+				set_character_faith = scope:pr_college_new_faith
+			}
+		}
+		scope:pr_college_faith = {
+			remove_doctrine = special_doctrine_has_clerical_electors
+			if = {
+				limit = { religious_head_title ?= title:d_pontifex_polytheistic }
+				remove_religious_head_title = yes
+			}
+		}
+	}
+	# Every time, also for the same faith: a restore after the title was destroyed repairs the link (review 2026-11-30)
+	set_religious_head_title = title:d_pontifex_polytheistic
+	set_global_variable = {
+		name = pr_college_faith
+		value = scope:pr_college_new_faith
+	}
+	save_scope_as = pr_college_faith
+}
+
 # Option 1 (#76), safety net for a head stuck in a protected realm (no candidates, so no current heir).
 # Title scope: the Roman head-of-faith title. Remembers the current election leader, called yearly.
 pr_college_remember_leader_effect = {
@@ -131,14 +222,14 @@ pr_college_male_head_effect = {
 			age = { 40 60 }
 			gender_female_chance = 0
 			trait = education_learning_3
-			faith = faith:roman_polytheism
+			faith = scope:pr_college_female_holder.faith
 			culture = scope:pr_college_female_holder.culture
 			dynasty = generate
 			learning = { 12 20 }
 			save_scope_as = pr_college_male_successor
 		}
 		scope:pr_college_male_successor = {
-			set_character_rite = faith:roman_polytheism.main_rite
+			set_character_rite = scope:pr_college_female_holder.faith.main_rite
 		}
 	}
 	create_title_and_vassal_change = {
@@ -184,6 +275,10 @@ pr_college_grant_seat_effect = {
 			limit = { has_variable = pr_college_nominated }
 			remove_variable = pr_college_nominated
 		}
+		# The new elector votes now, so the College window shows electors and candidates at once and not only after the
+		# engine's own recalculation (about a month; Test 2026-11-30). As vanilla does in pam_interactions.txt ("Rather
+		# than waiting for the next AI tick, force update views immediately").
+		hidden_effect = { recalculate_succession_election_vote = yes }
 	}
 	faith:roman_polytheism = {
 		if = {
@@ -366,7 +461,7 @@ pr_college_coopt_seat_effect = {
 		}
 	}
 	every_ruler = {
-		limit = { faith = faith:roman_polytheism }
+		limit = { pr_has_college_faith_trigger = yes }
 		if = {
 			limit = { pr_college_can_receive_seat_trigger = yes }
 			add_to_temporary_list = pr_college_coopt_pool
@@ -419,19 +514,20 @@ pr_college_coopt_seat_effect = {
 	}
 	if = {
 		limit = { NOT = { exists = scope:pr_college_new_member } }
+		pr_college_save_faith_effect = yes
 		create_character = {
 			location = title:c_roma_urbs.title_province
 			age = { 30 55 }
 			gender_female_chance = 0
 			trait = education_learning_3
-			faith = faith:roman_polytheism
-			culture = faith:roman_polytheism.religious_head.culture
+			faith = scope:pr_college_faith
+			culture = title:d_pontifex_polytheistic.holder.culture
 			dynasty = generate
 			learning = { 12 20 }
 			save_scope_as = pr_college_new_member
 		}
 		scope:pr_college_new_member = {
-			set_character_rite = faith:roman_polytheism.main_rite
+			set_character_rite = scope:pr_college_faith.main_rite
 			if = {
 				limit = { always = $IMPERIAL_CULT$ }
 				add_trait = imperial_cult
@@ -503,10 +599,10 @@ pr_college_player_vacancy_effect = {
 # seat title gave the head vanilla's default theocratic laws again (bishop_theocratic_succession_law, should_start_with),
 # so the election was gone and the College had no vote and no window (Test_noBGA 2026-11-10, Test_noBGA1 2026-11-12).
 pr_college_head_election_law_effect = {
-	# Only the College of Pontiffs: a reformed faith of the Roman religion with its own head has no clerical electors
-	# (review 2026-11-10)
+	# Only the College of Pontiffs: another Roman faith with its own head has no clerical electors (review 2026-11-10).
+	# The College faith is Cultus Deorum or the faith the Pontifex Maximus reformed it into (2026-11-30).
 	if = {
-		limit = { faith = faith:roman_polytheism }
+		limit = { pr_has_college_faith_trigger = yes }
 		if = {
 			limit = {
 				is_landed = no
@@ -609,7 +705,7 @@ pr_college_fill_empty_seats_effect = {
 # Global (yearly): keeps the College filled. An AI head fills every empty seat; under a player head only the pontifical
 # seats are co-opted after about a year. The rex sacrorum and the flamines stay empty until the player appoints them.
 pr_college_maintain_effect = {
-	faith:roman_polytheism.religious_head ?= {
+	title:d_pontifex_polytheistic.holder ?= {
 		save_scope_as = pr_college_head
 	}
 	if = {

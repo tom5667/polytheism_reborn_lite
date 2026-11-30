@@ -2,7 +2,7 @@
 pr_college_realm_roman_counties_value = {
 	value = 0
 	every_realm_county = {
-		limit = { faith = faith:roman_polytheism }
+		limit = { pr_has_college_faith_trigger = yes }
 		add = 1
 	}
 }

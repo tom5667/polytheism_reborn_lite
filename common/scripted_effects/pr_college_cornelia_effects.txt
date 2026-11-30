@@ -2,7 +2,7 @@
 # the Pontifex Maximus included: Livy, Periocha 89; resource/college_laws_research.md, Deel A and D).
 # Design: chronicle/decisions_log.md (2026-10-20 and 2026-10-31). Model: Boris of Bulgaria between Rome and Constantinople
 # (864-870, Deel B). Hard rule from the maintainer: no option may be the best one in every situation.
-# State on faith:roman_polytheism: pr_college_cornelia_active (the ruler who has the storyline, 5 years; 10 after a veto),
+# State on faith:roman_polytheism (also after a reform moved the College, 2026-11-30): pr_college_cornelia_active (the ruler who has the storyline, 5 years; 10 after a veto),
 # pr_college_cornelia_cooldown (after a refusal 10 years, after a collapsed round 5), pr_college_cornelia_refusals (count).
 # State on the ruler: pr_college_cornelia_support (sum from pr_college.0200 and 0201), pr_college_cornelia_lord (the
 # wavering lord), pr_college_cornelia_promised (the lord he promised a seat), pr_college_cornelia_angry_church (the main rite
@@ -45,7 +45,7 @@ pr_college_cornelia_find_lord_effect = {
 			exists = var:pr_college_cornelia_lord
 			var:pr_college_cornelia_lord = {
 				is_alive = yes
-				faith = faith:roman_polytheism
+				pr_has_college_faith_trigger = yes
 				is_landed = yes
 				liege ?= scope:pr_cornelia_lord_ruler
 			}
@@ -59,7 +59,7 @@ pr_college_cornelia_find_lord_effect = {
 		}
 		every_vassal = {
 			limit = {
-				faith = faith:roman_polytheism
+				pr_has_college_faith_trigger = yes
 				is_ai = yes
 				is_landed = yes
 				NOT = { is_close_family_of = scope:pr_cornelia_lord_ruler }
@@ -131,7 +131,8 @@ pr_college_cornelia_church_answers_effect = {
 # Global: every member of the College (any seat of the Roman faith) other than scope:pr_cornelia_ruler gets $MODIFIER$
 # towards him.
 pr_college_cornelia_college_opinion_effect = {
-	faith:roman_polytheism = {
+	pr_college_save_faith_effect = yes
+	scope:pr_college_faith = {
 		every_clerical_elector_title = {
 			holder ?= { add_to_temporary_list = pr_cornelia_members }
 		}
@@ -250,7 +251,7 @@ pr_college_cornelia_collapse_effect = {
 pr_college_cornelia_electable_preview_effect = {
 	set_variable = { name = pr_college_cornelia_electable_preview value = 0 years = 1 }
 	set_variable = { name = pr_college_cornelia_electable_preview_max value = 6 years = 1 }
-	faith:roman_polytheism.religious_head ?= {
+	title:d_pontifex_polytheistic.holder ?= {
 		if = {
 			limit = { pr_college_is_pontifex_trigger = no }
 			add_to_temporary_list = pr_cornelia_preview_picked
@@ -376,7 +377,7 @@ pr_college_cornelia_pass_effect = {
 			# The realm whose great men elect (decided 2026-11-01): its vassals go first in later co-optations
 			set_global_variable = { name = pr_college_lex_domitia value = scope:pr_cornelia_ruler.primary_title }
 		# A Pontifex Maximus waiting for a seat takes one before the new seats are filled (decided 2026-10-31)
-		faith:roman_polytheism.religious_head ?= { pr_college_head_seat_effect = yes }
+		title:d_pontifex_polytheistic.holder ?= { pr_college_head_seat_effect = yes }
 			# The ruler does not seat himself through his own law (review 2026-10-31)
 			add_character_flag = pr_college_coopt_excluded
 			# How many great men the electors seated (pr_college.0203 tells it, decided 2026-11-08)
@@ -414,7 +415,7 @@ pr_college_cornelia_pass_effect = {
 		custom_tooltip = pr_college_cornelia_cooptation_tt
 		hidden_effect = {
 		# A Pontifex Maximus waiting for a seat takes one before the new seats are filled (decided 2026-10-31)
-		faith:roman_polytheism.religious_head ?= { pr_college_head_seat_effect = yes }
+		title:d_pontifex_polytheistic.holder ?= { pr_college_head_seat_effect = yes }
 			# The ruler does not co-opt himself through his own law (review 2026-10-31)
 			add_character_flag = pr_college_coopt_excluded
 			title:d_pr_pontifical_seat_10 = { if = { limit = { NOT = { exists = holder } } pr_college_coopt_seat_effect = { LANDLESS_ONLY = no ROME_BOUND = no IMPERIAL_CULT = no } } }
@@ -431,7 +432,7 @@ pr_college_cornelia_pass_effect = {
 			every_vassal = {
 				limit = {
 					is_powerful_vassal = yes
-					faith = faith:roman_polytheism
+					pr_has_college_faith_trigger = yes
 					NOT = { exists = clerical_elector_title }
 				}
 				add_opinion = {

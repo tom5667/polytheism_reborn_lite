@@ -371,11 +371,13 @@ pr_roman_restore_high_priesthood_decision = {
     is_shown = {
         is_ruler = yes
         is_landed = yes
-        NOR = {
-            exists = faith.religious_head
-            faith = { has_doctrine = doctrine_no_head }
-        }
-        faith = faith:roman_polytheism
+        NOT = { exists = faith.religious_head }
+        # Cultus Deorum or a reformed Roman faith with a spiritual head; the first to restore the High Priesthood holds the
+        # Pontifex Maximus title and the College (decided 2026-11-30, pr_roman.0200)
+        pr_is_cultus_deorum_trigger = yes
+        NOT = { rite = rite:etruscan_rites } # a reformed Etruscan faith has a generated key too
+        faith = { has_doctrine = doctrine_spiritual_head }
+        NOT = { exists = title:d_pontifex_polytheistic.holder }
     }
 
     is_valid = {
@@ -3075,7 +3077,7 @@ pr_college_hear_new_believers_decision = {
 
     is_shown = {
         is_ai = no
-        faith = faith:roman_polytheism
+        pr_has_college_faith_trigger = yes
         NOT = { exists = global_var:pr_college_lex_ogulnia }
     }
 
@@ -3167,7 +3169,7 @@ pr_college_great_men_decision = {
 
     is_shown = {
         is_ai = no
-        faith = faith:roman_polytheism
+        pr_has_college_faith_trigger = yes
         exists = global_var:pr_college_lex_ogulnia
         NOT = { exists = global_var:pr_college_lex_cornelia }
     }
@@ -3268,7 +3270,7 @@ pr_college_bring_lex_ogulnia_decision = {
     ai_check_interval = 12
 
     is_shown = {
-        faith = faith:roman_polytheism
+        pr_has_college_faith_trigger = yes
         has_variable = pr_college_ogulnia_vetoes
         NOT = { exists = global_var:pr_college_lex_ogulnia }
         # Still his storyline (it ends 10 years after the veto, or when another ruler got it)
@@ -3321,7 +3323,7 @@ pr_college_bring_lex_cornelia_decision = {
     ai_check_interval = 12
 
     is_shown = {
-        faith = faith:roman_polytheism
+        pr_has_college_faith_trigger = yes
         has_variable = pr_college_cornelia_vetoes
         NOT = { exists = global_var:pr_college_lex_cornelia }
         # Still his storyline (it ends 10 years after the veto, or when another ruler got it)
