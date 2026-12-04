@@ -5283,10 +5283,10 @@ pr_roman_cult.0035 = {
 		name = pr_roman_cult.0035.a
 	}
 }
-# Vanilla 1.20 ep3_roman_restoration.0100 (events/dlc/ep3/ep3_roman_restoration_events.txt) plus two PR options:
+# Vanilla 1.21.1.1 ep3_roman_restoration.0100 (events/dlc/ep3/ep3_roman_restoration_events.txt) plus two PR options:
 # restore Rome with the Roman faith, with and without Hard Mode. Re-copy from vanilla when the vanilla event changes.
 ep3_roman_restoration.0100 = {
-	id_override_priority = 1 # overrides vanilla ep3_roman_restoration_events.txt (adds the Roman options)
+	id_override_priority = 1
 	type = character_event
 	window = fullscreen_event
 	queue_icon = "gfx/interface/icons/splash_icons/splash_byzantine.dds"
@@ -5306,9 +5306,19 @@ ep3_roman_restoration.0100 = {
 		custom_tooltip = ep3_roman_restoration.invasion_cb
 		every_held_title = {
 			limit = {
-				is_head_of_faith = yes
+				OR = {
+					is_head_of_faith = yes
+					has_clerical_region = yes
+				}
 			}
 			root = {
+				if = {
+					limit = {
+						primary_title = prev
+						has_treasury = yes
+					}
+					empty_treasury_effect = yes
+				}
 				destroy_title = prev
 			}
 		}
@@ -5379,9 +5389,19 @@ ep3_roman_restoration.0100 = {
 		custom_tooltip = ep3_roman_restoration.invasion_cb
 		every_held_title = {
 			limit = {
-				is_head_of_faith = yes
+				OR = {
+					is_head_of_faith = yes
+					has_clerical_region = yes
+				}
 			}
 			root = {
+				if = {
+					limit = {
+						primary_title = prev
+						has_treasury = yes
+					}
+					empty_treasury_effect = yes
+				}
 				destroy_title = prev
 			}
 		}
@@ -5434,9 +5454,19 @@ ep3_roman_restoration.0100 = {
 		custom_tooltip = ep3_roman_restoration.easy_mode
 		every_held_title = {
 			limit = {
-				is_head_of_faith = yes
+				OR = {
+					is_head_of_faith = yes
+					has_clerical_region = yes
+				}
 			}
 			root = {
+				if = {
+					limit = {
+						primary_title = prev
+						has_treasury = yes
+					}
+					empty_treasury_effect = yes
+				}
 				destroy_title = prev
 			}
 		}
@@ -5480,9 +5510,19 @@ ep3_roman_restoration.0100 = {
 		custom_tooltip = ep3_roman_restoration.easy_mode
 		every_held_title = {
 			limit = {
-				is_head_of_faith = yes
+				OR = {
+					is_head_of_faith = yes
+					has_clerical_region = yes
+				}
 			}
 			root = {
+				if = {
+					limit = {
+						primary_title = prev
+						has_treasury = yes
+					}
+					empty_treasury_effect = yes
+				}
 				destroy_title = prev
 			}
 		}

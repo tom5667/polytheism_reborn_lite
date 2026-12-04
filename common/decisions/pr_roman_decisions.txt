@@ -2822,9 +2822,9 @@ change_state_faith = {
 }
 
 # --- Adopt State Faith Decision ---
-# Vanilla override (EP3, rebuilt on 1.21): adopt the liege's state rite.
+# Vanilla override (EP3, rebuilt on 1.21.1.1): adopt the liege's state rite.
 # Mod extension: adds e_pr_western_roman_empire and the city of Rome (c_roma_urbs) to the picture trigger.
-adopt_state_faith = { # Override of vanilla 1.21 (ep3_decisions.txt); PR: two picture lines marked "PR"
+adopt_state_faith = { # Override of vanilla 1.21.1.1 (ep3_decisions.txt); PR: two picture lines marked "PR"
 	picture = {
 		trigger = {
 			NOR = {
@@ -2885,7 +2885,7 @@ adopt_state_faith = { # Override of vanilla 1.21 (ep3_decisions.txt); PR: two pi
 	}
 
 	is_valid_showing_failures_only = {
-		is_physically_able = yes
+		is_physically_able_adult = yes
 		is_in_activity = no
 		NOT = { faith.religious_head ?= root }
 		custom_tooltip = {
