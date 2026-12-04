@@ -1,4 +1,4 @@
-﻿# Polytheism Reborn: copy of vanilla 1.21 k_hellas.txt (same file name, replaces vanilla). PR lines marked "PR":
+﻿# Polytheism Reborn: copy of vanilla 1.21.1.1 k_hellas.txt (same file name, replaces vanilla). PR lines marked "PR":
 # pr_greek culture, and Karytaina and Mistra (the Mani) start in the Hellenism rite until 870. Re-copy on game updates.
 #k_hellas
 ##d_athens
@@ -1491,10 +1491,10 @@
 				level = 2
 			}
 			district = {
-				type = urban_housing_district
+				type = villages_district
 				level = 2
 				buildings = {
-					civic_projects_1
+					market_fairs_1
 				}
 			}
 			district = {
@@ -1515,10 +1515,10 @@
 				}
 			}
 			district = {
-				type = urban_housing_district
+				type = villages_district
 				level = 2
 				buildings = {
-					civic_projects_1
+					market_fairs_1
 				}
 			}
 			district = {
