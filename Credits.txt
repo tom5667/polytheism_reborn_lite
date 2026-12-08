@@ -34,6 +34,7 @@
 
 ### Art & Assets
 - Tendy Duda and Ella: For making the new religious icons for V2.5.5
+- Tom5667: Pilgrim illustrations for the pagan pilgrimages, Delphi, the Irminsul and Kogaionon, made with Google Gemini (AI-generated)
 
 ### Localization & Naming
 - Algaureth: Helping with the new namelists and dynasty names for Gaulish, Brythonic, Celtic Iberian, and Iberian

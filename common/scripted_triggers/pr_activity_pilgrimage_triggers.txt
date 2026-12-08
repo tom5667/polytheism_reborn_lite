@@ -28,12 +28,12 @@ pr_pilgrimage_can_be_activity_guest_trigger = {
 		is_landed = no
 }
 
+# Root = province. The one barony the pilgrimage goes to. Each pilgrimage passes its own (the 2026-09-10 refactor gave all
+# four Kogaionon's b_vajdahunyad, so Uisneach, Delphi and Vogtei had no valid location; Steam report 2026-12-04).
 pr_pilgrimage_is_location_valid_trigger = {
-		trigger_if = {
-			limit = {
-				exists = barony
-			}
-			barony = title:b_vajdahunyad
-		}
+	custom_tooltip = {
+		text = pr_pilgrimage_wrong_location_tt
+		barony ?= title:$BARONY$
+	}
 }
 

@@ -639,6 +639,15 @@ pr_mesopotamian_choose_main_deity_decision = {
     is_shown = {
         has_fp1_dlc_trigger = yes
         religion = religion:mesopotamian_religion
+        # Only with a patron god doctrine; a reformed faith with "No Patron Gods" would otherwise get the Babylonian menu (#217).
+        OR = {
+            rite = rite:babylonian_rites
+            rite = rite:assyrian_rites
+            rite = rite:sumerian_rites
+            rite = { rite_has_parameter = special_doctrine_babylonian_patron_god_active }
+            rite = { rite_has_parameter = special_doctrine_assyrian_patron_god_active }
+            rite = { rite_has_parameter = special_doctrine_sumerian_patron_god_active }
+        }
     }
 
     is_valid = {
@@ -653,11 +662,21 @@ pr_mesopotamian_choose_main_deity_decision = {
     effect = {
         custom_tooltip = pr_mesopotamian_choose_main_deity_decision_tt
         if = {
-            limit = { rite = rite:assyrian_rites }
+            limit = {
+                OR = {
+                    rite = rite:assyrian_rites
+                    rite = { rite_has_parameter = special_doctrine_assyrian_patron_god_active } # reformed faith (#217)
+                }
+            }
             trigger_event = pr_mesopotamian.0101
         }
         else_if = {
-            limit = { rite = rite:sumerian_rites }
+            limit = {
+                OR = {
+                    rite = rite:sumerian_rites
+                    rite = { rite_has_parameter = special_doctrine_sumerian_patron_god_active } # reformed faith (#217)
+                }
+            }
             trigger_event = pr_mesopotamian.0102
         }
         else = {

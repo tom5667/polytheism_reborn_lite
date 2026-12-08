@@ -672,7 +672,12 @@ pr_set_patron_god_effect = {
 	}
 	# --- Etruscan ---
 	else_if = {
-		limit = { faith = faith:etruscan_polytheism }
+		limit = {
+			OR = {
+				faith = faith:etruscan_polytheism
+				rite = { rite_has_parameter = special_doctrine_etruscan_patron_god_active } # reformed faith (#217)
+			}
+		}
 		if = {
 			limit = { has_character_modifier = etruscan_tinia }
 			remove_character_modifier = etruscan_tinia

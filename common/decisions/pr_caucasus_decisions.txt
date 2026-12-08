@@ -17,6 +17,13 @@ pr_caucasus_choose_main_deity_decision = {
         has_fp1_dlc_trigger = yes
         # Following a valid religion & faith.
         religion = religion:caucasus_religion
+        # Only with a Georgian or Armenian menu to open; a reformed faith may have picked "No Patron Gods" (#217).
+        OR = {
+            rite = rite:georgian_rites
+            rite = rite:armenian_rites
+            rite = { rite_has_parameter = special_doctrine_georgian_patron_god_active }
+            rite = { rite_has_parameter = special_doctrine_armenian_patron_god_active }
+        }
     }
 
     is_valid = {
@@ -34,7 +41,10 @@ pr_caucasus_choose_main_deity_decision = {
         # Show the possible options for Georgian Polytheism
         if = {
             limit = {
-                rite = rite:georgian_rites
+                OR = {
+                    rite = rite:georgian_rites
+                    rite = { rite_has_parameter = special_doctrine_georgian_patron_god_active } # reformed faith (#217)
+                }
             }
             show_as_tooltip = {
                 random_list = {
@@ -66,7 +76,10 @@ pr_caucasus_choose_main_deity_decision = {
         # Show the possible options for Armenian Polytheism
         else_if = {
             limit = {
-                rite = rite:armenian_rites
+                OR = {
+                    rite = rite:armenian_rites
+                    rite = { rite_has_parameter = special_doctrine_armenian_patron_god_active } # reformed faith (#217)
+                }
             }
             show_as_tooltip = {
                 random_list = {

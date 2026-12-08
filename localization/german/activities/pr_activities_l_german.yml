@@ -1,4 +1,4 @@
-l_german:
+﻿l_german:
 
   # =============================================
   # PR Aktivitäten - Festaktivitäten
@@ -54,8 +54,12 @@ l_german:
   # =============================================
 
   # --- Kogaionon-Pilgerfahrt (Dako-Thrakisch) ---
+  pr_pilgrimage_wrong_location_tt:0 "Nur die heilige Stätte selbst kann das Ziel dieser Pilgerfahrt sein"
   pr_activity_kogaionon_pilgrimage:0 "Pilgerfahrt nach Kogaionon"
   pr_activity_kogaionon_pilgrimage_desc:0 "Reise zum heiligen Berg Kogaionon, dem heiligen Sitz des Zalmoxis, um mit dem Göttlichen zu kommunizieren."
+  pr_activity_kogaionon_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Vajdahunyad, am Fuß des heiligen Berges Kogaionon."
+  Pr_Kogaionon_close_req:0 "Dein [capital|E] liegt nahe Kogaionon (Hunyad)"
+  Pr_Kogaionon_long_distance_req:0 "Dein [capital|E] liegt in Ost- oder Südosteuropa"
   pr_local_kogaionon_pilgrimage_phase:0 "Die heilige Reise"
   pr_activity_kogaionon_pilgrimage_province_desc:0 "Ein Ziel, das einer Pilgerfahrt nach Kogaionon würdig ist."
   pr_activity_kogaionon_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt nach Kogaionon anführen."
@@ -64,6 +68,9 @@ l_german:
   # --- Uisneach-Pilgerfahrt (Keltisch) ---
   pr_activity_cnoc_uisnigh_pilgrimage:0 "Pilgerfahrt nach Uisneach"
   pr_activity_cnoc_uisnigh_pilgrimage_desc:0 "Reise zum heiligen Hügel von Uisneach, dem Nabel Irlands, wo die Götter die Welt der Sterblichen treffen."
+  pr_activity_cnoc_uisnigh_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Athlone, in die Grafschaft, in der sich der Hügel von Uisneach erhebt."
+  Pr_cnoc_uisnigh_close_req:0 "Dein [capital|E] liegt nahe Uisneach (Athlone)"
+  Pr_cnoc_uisnigh_long_distance_req:0 "Dein [capital|E] liegt in Britannien oder Irland"
   pr_local_cnoc_uisnigh_pilgrimage_phase:0 "Die heilige Reise"
   pr_activity_cnoc_uisnigh_pilgrimage_province_desc:0 "Ein Ziel, das einer Pilgerfahrt nach Uisneach würdig ist."
   pr_activity_cnoc_uisnigh_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt nach Uisneach anführen."
@@ -72,6 +79,9 @@ l_german:
   # --- Delphi-Pilgerfahrt (Hellenisch) ---
   pr_activity_delphi_pilgrimage:0 "Pilgerfahrt nach Delphi"
   pr_activity_delphi_pilgrimage_desc:0 "Reise zum alten Orakel von Delphi, dem Nabel der Welt, um die Weisheit Apollos zu suchen."
+  pr_activity_delphi_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Amfissa, unterhalb des Orakels von Delphi."
+  Pr_delphi_close_req:0 "Dein [capital|E] liegt nahe Delphi (Böotien)"
+  Pr_delphi_long_distance_req:0 "Dein [capital|E] liegt in Südosteuropa"
   pr_local_delphi_pilgrimage_phase:0 "Die heilige Reise"
   pr_activity_delphi_pilgrimage_province_desc:0 "Ein Ziel, das einer Pilgerfahrt nach Delphi würdig ist."
   pr_activity_delphi_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt nach Delphi anführen."
@@ -80,6 +90,9 @@ l_german:
   # --- Irminsul-Pilgerfahrt (Germanisch) ---
   pr_activity_vogtei_pilgrimage:0 "Pilgerfahrt zur Irminsul"
   pr_activity_vogtei_pilgrimage_desc:0 "Reise zur großen Irminsul, der Weltsäule, die den Himmel trägt, um die alten germanischen Götter zu ehren."
+  pr_activity_vogtei_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Mühlhausen, in das Land der Irminsul."
+  Pr_vogtei_close_req:0 "Dein [capital|E] liegt nahe Paderborn"
+  Pr_vogtei_long_distance_req:0 "Dein [capital|E] liegt in den deutschen Landen"
   pr_local_vogtei_pilgrimage_phase:0 "Die heilige Reise"
   pr_activity_vogtei_pilgrimage_province_desc:0 "Ein Ziel, das einer Pilgerfahrt zur Irminsul würdig ist."
   pr_activity_vogtei_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt zur Irminsul anführen."
@@ -90,6 +103,12 @@ l_german:
   # =============================================
   pr_pilgrimage_type_religious:0 "Religiöse Pilgerfahrt"
   pr_pilgrimage_type_religious_desc:0 "Unternehme diese Pilgerfahrt als Akt der Hingabe an die Götter."
+  pr_pilgrimage_type_hellenic:0 "Religiöse Pilgerfahrt"
+  pr_pilgrimage_type_hellenic_desc:0 "Unternehme diese Pilgerfahrt zum Heiligtum des Apollon als Akt der Hingabe an die Götter."
+  pr_pilgrimage_type_germanic:0 "Religiöse Pilgerfahrt"
+  pr_pilgrimage_type_germanic_desc:0 "Unternehme diese Pilgerfahrt zur Irminsul, der Säule, die die Welt trägt, als Akt der Hingabe an die Götter."
+  pr_pilgrimage_type_dacian:0 "Religiöse Pilgerfahrt"
+  pr_pilgrimage_type_dacian_desc:0 "Unternehme diese Pilgerfahrt zum heiligen Berg, in dessen Höhle Zalmoxis wohnte, als Akt der Hingabe an die Götter."
   pr_pilgrimage_type_recreation:0 "Erholungsreise"
   pr_pilgrimage_type_recreation_desc:0 "Reise aus Neugier und weltlicher Erfahrung statt aus reiner Hingabe."
 

@@ -326,7 +326,10 @@ special_doctrine_etruscan_patron_god = {
 	doctrine_group_type = special_main_god
 	icon = special_doctrine_patron_god
 	is_shown = {
-		this = faith:etruscan_polytheism # issue #86: Etruscan is a faith of roman_religion
+		OR = {
+			this = faith:etruscan_polytheism # issue #86: Etruscan is a faith of roman_religion
+			main_rite = { rite_has_parameter = special_doctrine_etruscan_patron_god_active } # reformed Etruscan faith (#217)
+		}
 	}
 	parameters = {
 		special_doctrine_etruscan_patron_god_active = yes

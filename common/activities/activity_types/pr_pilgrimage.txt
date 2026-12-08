@@ -95,7 +95,8 @@ pr_activity_kogaionon_pilgrimage = {
 		# TYPE OF VISIT
 		#########
 		special_type = {
-			pr_pilgrimage_type_religious = {
+			# own option so Kogaionon has its own (Dacian) illustration in activity_types/
+			pr_pilgrimage_type_dacian = {
 				default = yes	
 				ai_will_do = {
 					value = 10
@@ -161,7 +162,8 @@ pr_activity_kogaionon_pilgrimage = {
 	ai_will_select_province = pr_pilgrimage_ai_will_select_province_value
 	
 	is_location_valid = {
-		pr_pilgrimage_is_location_valid_trigger = yes
+		# Kogaionon, near Sarmizegetusa
+		pr_pilgrimage_is_location_valid_trigger = { BARONY = b_vajdahunyad }
 	}
 
 	max_province_icons = 1
@@ -633,7 +635,9 @@ pr_activity_cnoc_uisnigh_pilgrimage = {
 	ai_will_select_province = pr_pilgrimage_ai_will_select_province_value
 	
 	is_location_valid = {
-		pr_pilgrimage_is_location_valid_trigger = yes
+		# the Hill of Uisneach lies in Westmeath, between Athlone and Mullingar. Vanilla has b_uisneach (same county), but
+		# without a holding; not known whether an activity can be held in an empty province, so the county capital
+		pr_pilgrimage_is_location_valid_trigger = { BARONY = b_athlone }
 	}
 
 	max_province_icons = 1
@@ -1043,7 +1047,8 @@ pr_activity_delphi_pilgrimage = {
 		# TYPE OF VISIT
 		#########
 		special_type = {
-			pr_pilgrimage_type_religious = {
+			# own option so Delphi has its own (Greek) illustration in activity_types/
+			pr_pilgrimage_type_hellenic = {
 				default = yes	
 				ai_will_do = {
 					value = 10
@@ -1109,7 +1114,8 @@ pr_activity_delphi_pilgrimage = {
 	ai_will_select_province = pr_pilgrimage_ai_will_select_province_value
 	
 	is_location_valid = {
-		pr_pilgrimage_is_location_valid_trigger = yes
+		# Delphi (holy site delphi)
+		pr_pilgrimage_is_location_valid_trigger = { BARONY = b_amfissa }
 	}
 
 	max_province_icons = 1
@@ -1510,7 +1516,8 @@ pr_activity_vogtei_pilgrimage = {
 		# TYPE OF VISIT
 		#########
 		special_type = {
-			pr_pilgrimage_type_religious = {
+			# own option so the Irminsul has its own (Saxon) illustration in activity_types/
+			pr_pilgrimage_type_germanic = {
 				default = yes	
 				ai_will_do = {
 					value = 10
@@ -1576,7 +1583,8 @@ pr_activity_vogtei_pilgrimage = {
 	ai_will_select_province = pr_pilgrimage_ai_will_select_province_value
 	
 	is_location_valid = {
-		pr_pilgrimage_is_location_valid_trigger = yes
+		# Vogtei
+		pr_pilgrimage_is_location_valid_trigger = { BARONY = b_muhlhausen }
 	}
 
 	max_province_icons = 1
