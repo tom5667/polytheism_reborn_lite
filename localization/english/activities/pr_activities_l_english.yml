@@ -59,8 +59,12 @@
   # =============================================
 
   # --- Kogaionon Pilgrimage (Daco-Thracian) ---
+  pr_pilgrimage_wrong_location_tt:0 "Only the holy site itself can be the destination of this pilgrimage"
   pr_activity_kogaionon_pilgrimage:0 "Pilgrimage to Kogaionon"
   pr_activity_kogaionon_pilgrimage_desc:0 "Journey to the sacred mountain of Kogaionon, the holy seat of Zalmoxis, to commune with the divine."
+  pr_activity_kogaionon_pilgrimage_destination_selection:0 "The pilgrimage leads to Vajdahunyad, at the foot of the sacred mountain of Kogaionon."
+  Pr_Kogaionon_close_req:0 "Your [capital|E] lies near Kogaionon (Hunyad)"
+  Pr_Kogaionon_long_distance_req:0 "Your [capital|E] lies in Eastern or South-Eastern Europe"
   pr_local_kogaionon_pilgrimage_phase:0 "The Sacred Journey"
   pr_activity_kogaionon_pilgrimage_province_desc:0 "A destination worthy of a pilgrimage to Kogaionon."
   pr_activity_kogaionon_pilgrimage_host_desc:0 "You will lead a pilgrimage to Kogaionon."
@@ -70,6 +74,9 @@
   # --- Cnoc Uisnigh Pilgrimage (Celtic) ---
   pr_activity_cnoc_uisnigh_pilgrimage:0 "Pilgrimage to Uisneach"
   pr_activity_cnoc_uisnigh_pilgrimage_desc:0 "Journey to the sacred hill of Uisneach, the navel of Ireland, where the gods meet the world of mortals."
+  pr_activity_cnoc_uisnigh_pilgrimage_destination_selection:0 "The pilgrimage leads to Athlone, the county in which the Hill of Uisneach rises."
+  Pr_cnoc_uisnigh_close_req:0 "Your [capital|E] lies near Uisneach (Athlone)"
+  Pr_cnoc_uisnigh_long_distance_req:0 "Your [capital|E] lies in Britain or Ireland"
   pr_local_cnoc_uisnigh_pilgrimage_phase:0 "The Sacred Journey"
   pr_activity_cnoc_uisnigh_pilgrimage_province_desc:0 "A destination worthy of a pilgrimage to Uisneach."
   pr_activity_cnoc_uisnigh_pilgrimage_host_desc:0 "You will lead a pilgrimage to Uisneach."
@@ -79,6 +86,9 @@
   # --- Delphi Pilgrimage (Hellenic) ---
   pr_activity_delphi_pilgrimage:0 "Pilgrimage to Delphi"
   pr_activity_delphi_pilgrimage_desc:0 "Travel to the ancient oracle at Delphi, the navel of the world, to seek the wisdom of Apollo."
+  pr_activity_delphi_pilgrimage_destination_selection:0 "The pilgrimage leads to Amfissa, below the oracle of Delphi."
+  Pr_delphi_close_req:0 "Your [capital|E] lies near Delphi (Boeotia)"
+  Pr_delphi_long_distance_req:0 "Your [capital|E] lies in South-Eastern Europe"
   pr_local_delphi_pilgrimage_phase:0 "The Sacred Journey"
   pr_activity_delphi_pilgrimage_province_desc:0 "A destination worthy of a pilgrimage to Delphi."
   pr_activity_delphi_pilgrimage_host_desc:0 "You will lead a pilgrimage to Delphi."
@@ -88,6 +98,9 @@
   # --- Vogtei Pilgrimage (Germanic) ---
   pr_activity_vogtei_pilgrimage:0 "Pilgrimage to the Irminsul"
   pr_activity_vogtei_pilgrimage_desc:0 "Journey to the great Irminsul, the world pillar that holds the heavens, to honor the old Germanic gods."
+  pr_activity_vogtei_pilgrimage_destination_selection:0 "The pilgrimage leads to Mülhausen, in the lands of the Irminsul."
+  Pr_vogtei_close_req:0 "Your [capital|E] lies near Paderborn"
+  Pr_vogtei_long_distance_req:0 "Your [capital|E] lies in the German lands"
   pr_local_vogtei_pilgrimage_phase:0 "The Sacred Journey"
   pr_activity_vogtei_pilgrimage_province_desc:0 "A destination worthy of a pilgrimage to the Irminsul."
   pr_activity_vogtei_pilgrimage_host_desc:0 "You will lead a pilgrimage to the Irminsul."
@@ -99,6 +112,12 @@
   # =============================================
   pr_pilgrimage_type_religious:0 "Religious Pilgrimage"
   pr_pilgrimage_type_religious_desc:0 "Undertake this pilgrimage as an act of devotion to the gods."
+  pr_pilgrimage_type_hellenic:0 "Religious Pilgrimage"
+  pr_pilgrimage_type_hellenic_desc:0 "Undertake this pilgrimage to the sanctuary of Apollo as an act of devotion to the gods."
+  pr_pilgrimage_type_germanic:0 "Religious Pilgrimage"
+  pr_pilgrimage_type_germanic_desc:0 "Undertake this pilgrimage to the Irminsul, the pillar that holds up the world, as an act of devotion to the gods."
+  pr_pilgrimage_type_dacian:0 "Religious Pilgrimage"
+  pr_pilgrimage_type_dacian_desc:0 "Undertake this pilgrimage to the sacred mountain where Zalmoxis dwelt in his cave, as an act of devotion to the gods."
   pr_pilgrimage_type_recreation:0 "Recreational Journey"
   pr_pilgrimage_type_recreation_desc:0 "Travel for curiosity and worldly experience rather than pure devotion."
 

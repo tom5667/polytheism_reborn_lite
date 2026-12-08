@@ -108,11 +108,14 @@ court_position_garuda_trigger = {
 pr_is_cultus_deorum_trigger = {
 	religion = religion:roman_religion
 	NOT = { faith = faith:etruscan_polytheism }
+	# A reformed Etruscan faith has a generated key but keeps the Etruscan patron god doctrine (#217).
+	NOT = { faith.main_rite = { rite_has_parameter = special_doctrine_etruscan_patron_god_active } }
 }
 # Faith scope.
 pr_is_cultus_deorum_faith_trigger = {
 	religion = religion:roman_religion
 	NOT = { this = faith:etruscan_polytheism }
+	NOT = { main_rite = { rite_has_parameter = special_doctrine_etruscan_patron_god_active } } # reformed Etruscan faith (#217)
 }
 
 # College of Pontiffs (#76): the faith that holds the College. Cultus Deorum, until the Pontifex Maximus or an independent

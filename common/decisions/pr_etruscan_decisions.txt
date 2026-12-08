@@ -14,7 +14,12 @@ pr_etruscan_choose_main_deity_decision = {
 
     is_shown = {
         has_fp1_dlc_trigger = yes
-        faith = faith:etruscan_polytheism
+        # A reformed faith gets a new rite with a generated key but keeps its doctrines (vanilla _doctrine_types.info), so the patron
+        # god doctrine parameter also finds a reformed faith (#217).
+        OR = {
+            faith = faith:etruscan_polytheism
+            rite = { rite_has_parameter = special_doctrine_etruscan_patron_god_active }
+        }
     }
 
     is_valid = {
