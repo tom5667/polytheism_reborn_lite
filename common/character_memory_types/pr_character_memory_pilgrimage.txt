@@ -244,3 +244,61 @@ pr_vogtei_pilgrimage_guest_memory = {
 		years = memory_default_duration
 	}
 }
+
+pr_capitoline_pilgrimage_host_memory = {
+	categories = { positive minor religious travel }
+
+	icon = "religious.dds"
+
+	description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_host_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_host_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_host_memory_desc_third_perspective
+		}
+	}
+
+	duration = {
+		years = memory_default_duration
+	}
+}
+
+pr_capitoline_pilgrimage_guest_memory = {
+	categories = { positive minor religious travel }
+
+	icon = "religious.dds"
+
+	description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_guest_memory_desc
+		}
+	}
+
+	second_perspective_description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_guest_memory_desc_second_perspective
+		}
+	}
+
+	third_perspective_description = {
+		first_valid = {
+			desc = pr_capitoline_pilgrimage_guest_memory_desc_third_perspective
+		}
+	}
+
+	participants = { host }
+
+	duration = {
+		years = memory_default_duration
+	}
+}
