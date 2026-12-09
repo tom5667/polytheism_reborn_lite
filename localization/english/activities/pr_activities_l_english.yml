@@ -6,6 +6,10 @@
 
   # --- Saturnalia (Roman) ---
   pr_activity_saturnalia:0 "Saturnalia"
+  pr_activity_saturnalia_host_an_a:0 "the"
+  pr_activity_saturnalia_selection_tooltip:0 "Host the Saturnalia to strengthen your relations"
+  pr_activity_saturnalia_predicted_cost:0 "The cost of this feast is primarily affected by the [activity_options|E] you select."
+  pr_activity_saturnalia_guest_help_text:0 "Any invited [activity_guests|E] will have an opportunity to get involved with other participants and increase their [opinion|E]."
   pr_activity_saturnalia_desc:0 "Honor Saturn with a great festival of feasting, gambling, and role reversal — the most joyful of Roman holidays."
   pr_activity_saturnalia_phase_meal:0 "The Saturnalia Feast"
   pr_activity_saturnalia_phase_toast:0 "Toasts to Saturn"
@@ -16,6 +20,10 @@
 
   # --- Winter Solstice (Celtic) ---
   pr_activity_winter_solstice:0 "Winter Solstice Feast"
+  pr_activity_winter_solstice_host_an_a:0 "$host_activity_a$"
+  pr_activity_winter_solstice_selection_tooltip:0 "Host a feast at the winter solstice to strengthen your relations"
+  pr_activity_winter_solstice_predicted_cost:0 "The cost of this feast is primarily affected by the [activity_options|E] you select."
+  pr_activity_winter_solstice_guest_help_text:0 "Any invited [activity_guests|E] will have an opportunity to get involved with other participants and increase their [opinion|E]."
   pr_activity_winter_solstice_desc:0 "Gather your kin and vassals for a great feast to celebrate the winter solstice, the longest night of the year."
   pr_activity_winter_solstice_phase_meal:0 "The Solstice Feast"
   pr_activity_winter_solstice_phase_toast:0 "Solstice Toasts"
@@ -26,6 +34,10 @@
 
   # --- Summer Solstice (Celtic) ---
   pr_activity_summer_solstice:0 "Summer Solstice Feast"
+  pr_activity_summer_solstice_host_an_a:0 "$host_activity_a$"
+  pr_activity_summer_solstice_selection_tooltip:0 "Host a feast at the summer solstice to strengthen your relations"
+  pr_activity_summer_solstice_predicted_cost:0 "The cost of this feast is primarily affected by the [activity_options|E] you select."
+  pr_activity_summer_solstice_guest_help_text:0 "Any invited [activity_guests|E] will have an opportunity to get involved with other participants and increase their [opinion|E]."
   pr_activity_summer_solstice_desc:0 "Celebrate the height of summer with a grand feast beneath the longest day, honoring the sun and the old gods."
   pr_activity_summer_solstice_phase_meal:0 "The Midsummer Feast"
   pr_activity_summer_solstice_phase_toast:0 "Midsummer Toasts"
@@ -36,6 +48,10 @@
 
   # --- Winter Solstice (Germanic) ---
   pr_activity_winter_solstice_germanic:0 "Yule Feast"
+  pr_activity_winter_solstice_germanic_host_an_a:0 "$host_activity_a$"
+  pr_activity_winter_solstice_germanic_selection_tooltip:0 "Host a Yule feast to strengthen your relations"
+  pr_activity_winter_solstice_germanic_predicted_cost:0 "The cost of this feast is primarily affected by the [activity_options|E] you select."
+  pr_activity_winter_solstice_germanic_guest_help_text:0 "Any invited [activity_guests|E] will have an opportunity to get involved with other participants and increase their [opinion|E]."
   pr_activity_winter_solstice_germanic_desc:0 "Gather around the hearth for a great Yule feast, swearing oaths and honoring the gods through the darkest nights of winter."
   pr_activity_winter_solstice_germanic_phase_meal:0 "The Yule Feast"
   pr_activity_winter_solstice_germanic_phase_toast:0 "Yule Oaths"
@@ -46,6 +62,10 @@
 
   # --- Summer Solstice (Germanic) ---
   pr_activity_summer_solstice_germanic:0 "Midsummer Blot"
+  pr_activity_summer_solstice_germanic_host_an_a:0 "$host_activity_a$"
+  pr_activity_summer_solstice_germanic_selection_tooltip:0 "Host a Midsummer Blot to strengthen your relations"
+  pr_activity_summer_solstice_germanic_predicted_cost:0 "The cost of this feast is primarily affected by the [activity_options|E] you select."
+  pr_activity_summer_solstice_germanic_guest_help_text:0 "Any invited [activity_guests|E] will have an opportunity to get involved with other participants and increase their [opinion|E]."
   pr_activity_summer_solstice_germanic_desc:0 "Hold a great summer blot — a feast of sacrifice and celebration to honor the gods at the height of the growing season."
   pr_activity_summer_solstice_germanic_phase_meal:0 "The Blot Feast"
   pr_activity_summer_solstice_germanic_phase_toast:0 "Toasts to the Gods"
@@ -61,6 +81,9 @@
   # --- Kogaionon Pilgrimage (Daco-Thracian) ---
   pr_pilgrimage_wrong_location_tt:0 "Only the holy site itself can be the destination of this pilgrimage"
   pr_activity_kogaionon_pilgrimage:0 "Pilgrimage to Kogaionon"
+  pr_activity_kogaionon_pilgrimage_host_an_a:0 "$host_activity_a$"
+  pr_activity_kogaionon_pilgrimage_selection_tooltip:0 "Undertake a [pilgrimage|E] to Kogaionon to prove your dedication to [GetPlayer.GetFaith.PantheonTerm]"
+  pr_activity_kogaionon_pilgrimage_predicted_cost:0 "The cost of this pilgrimage is primarily affected by the distance to the holy site and the [activity_options|E] you select."
   pr_activity_kogaionon_pilgrimage_desc:0 "Journey to the sacred mountain of Kogaionon, the holy seat of Zalmoxis, to commune with the divine."
   pr_activity_kogaionon_pilgrimage_destination_selection:0 "The pilgrimage leads to Vajdahunyad, at the foot of the sacred mountain of Kogaionon."
   Pr_Kogaionon_close_req:0 "Your [capital|E] lies near Kogaionon (Hunyad)"
@@ -73,6 +96,9 @@
 
   # --- Cnoc Uisnigh Pilgrimage (Celtic) ---
   pr_activity_cnoc_uisnigh_pilgrimage:0 "Pilgrimage to Uisneach"
+  pr_activity_cnoc_uisnigh_pilgrimage_host_an_a:0 "$host_activity_a$"
+  pr_activity_cnoc_uisnigh_pilgrimage_selection_tooltip:0 "Undertake a [pilgrimage|E] to Uisneach to prove your dedication to [GetPlayer.GetFaith.PantheonTerm]"
+  pr_activity_cnoc_uisnigh_pilgrimage_predicted_cost:0 "The cost of this pilgrimage is primarily affected by the distance to the holy site and the [activity_options|E] you select."
   pr_activity_cnoc_uisnigh_pilgrimage_desc:0 "Journey to the sacred hill of Uisneach, the navel of Ireland, where the gods meet the world of mortals."
   pr_activity_cnoc_uisnigh_pilgrimage_destination_selection:0 "The pilgrimage leads to Athlone, the county in which the Hill of Uisneach rises."
   Pr_cnoc_uisnigh_close_req:0 "Your [capital|E] lies near Uisneach (Athlone)"
@@ -85,6 +111,9 @@
 
   # --- Delphi Pilgrimage (Hellenic) ---
   pr_activity_delphi_pilgrimage:0 "Pilgrimage to Delphi"
+  pr_activity_delphi_pilgrimage_host_an_a:0 "$host_activity_a$"
+  pr_activity_delphi_pilgrimage_selection_tooltip:0 "Undertake a [pilgrimage|E] to Delphi to prove your dedication to [GetPlayer.GetFaith.PantheonTerm]"
+  pr_activity_delphi_pilgrimage_predicted_cost:0 "The cost of this pilgrimage is primarily affected by the distance to the holy site and the [activity_options|E] you select."
   pr_activity_delphi_pilgrimage_desc:0 "Travel to the ancient oracle at Delphi, the navel of the world, to seek the wisdom of Apollo."
   pr_activity_delphi_pilgrimage_destination_selection:0 "The pilgrimage leads to Amfissa, below the oracle of Delphi."
   Pr_delphi_close_req:0 "Your [capital|E] lies near Delphi (Boeotia)"
@@ -95,8 +124,26 @@
   pr_activity_delphi_pilgrimage_guest_desc:0 "$activity_pilgrimage_guest_desc$"
   pr_activity_delphi_pilgrimage_conclusion_desc:0 "Your pilgrimage to Delphi is complete. The oracle has spoken."
 
+  # --- Capitoline Pilgrimage (Roman) ---
+  pr_activity_capitoline_pilgrimage:0 "Pilgrimage to the Capitol"
+  pr_activity_capitoline_pilgrimage_host_an_a:0 "$host_activity_a$"
+  pr_activity_capitoline_pilgrimage_selection_tooltip:0 "Undertake a [pilgrimage|E] to the Capitol in Rome to prove your dedication to [GetPlayer.GetFaith.PantheonTerm]"
+  pr_activity_capitoline_pilgrimage_predicted_cost:0 "The cost of this pilgrimage is primarily affected by the distance to the holy site and the [activity_options|E] you select."
+  pr_activity_capitoline_pilgrimage_desc:0 "Climb the Capitoline Hill in Rome to the temple of Jupiter Optimus Maximus, Juno and Minerva. Its gilded roof and doors were plundered long ago, but its ruins still crown the hill."
+  pr_activity_capitoline_pilgrimage_destination_selection:0 "The pilgrimage leads to Rome, to the Capitoline Hill in the heart of the city."
+  Pr_capitoline_close_req:0 "Your [capital|E] lies near Rome"
+  Pr_capitoline_long_distance_req:0 "Your [capital|E] lies in Southern or Western Europe, North Africa or the Middle East"
+  pr_local_capitoline_pilgrimage_phase:0 "The Sacred Journey"
+  pr_activity_capitoline_pilgrimage_province_desc:0 "A destination worthy of a pilgrimage to the Capitol."
+  pr_activity_capitoline_pilgrimage_host_desc:0 "You will lead a pilgrimage to the Capitol."
+  pr_activity_capitoline_pilgrimage_guest_desc:0 "$activity_pilgrimage_guest_desc$"
+  pr_activity_capitoline_pilgrimage_conclusion_desc:0 "Your pilgrimage to the Capitol is complete. You have honoured Jupiter on his hill."
+
   # --- Vogtei Pilgrimage (Germanic) ---
   pr_activity_vogtei_pilgrimage:0 "Pilgrimage to the Irminsul"
+  pr_activity_vogtei_pilgrimage_host_an_a:0 "$host_activity_a$"
+  pr_activity_vogtei_pilgrimage_selection_tooltip:0 "Undertake a [pilgrimage|E] to the Irminsul to prove your dedication to [GetPlayer.GetFaith.PantheonTerm]"
+  pr_activity_vogtei_pilgrimage_predicted_cost:0 "The cost of this pilgrimage is primarily affected by the distance to the holy site and the [activity_options|E] you select."
   pr_activity_vogtei_pilgrimage_desc:0 "Journey to the great Irminsul, the world pillar that holds the heavens, to honor the old Germanic gods."
   pr_activity_vogtei_pilgrimage_destination_selection:0 "The pilgrimage leads to Mülhausen, in the lands of the Irminsul."
   Pr_vogtei_close_req:0 "Your [capital|E] lies near Paderborn"
@@ -111,13 +158,15 @@
   # PR Pilgrimage Options
   # =============================================
   pr_pilgrimage_type_religious:0 "Religious Pilgrimage"
-  pr_pilgrimage_type_religious_desc:0 "Undertake this pilgrimage as an act of devotion to the gods."
+  pr_pilgrimage_type_religious_desc:0 "Undertake this pilgrimage to the hill of Uisneach, to the great Catstone within its ancient earthen bank, as an act of devotion to the gods."
   pr_pilgrimage_type_hellenic:0 "Religious Pilgrimage"
   pr_pilgrimage_type_hellenic_desc:0 "Undertake this pilgrimage to the sanctuary of Apollo as an act of devotion to the gods."
   pr_pilgrimage_type_germanic:0 "Religious Pilgrimage"
   pr_pilgrimage_type_germanic_desc:0 "Undertake this pilgrimage to the Irminsul, the pillar that holds up the world, as an act of devotion to the gods."
   pr_pilgrimage_type_dacian:0 "Religious Pilgrimage"
   pr_pilgrimage_type_dacian_desc:0 "Undertake this pilgrimage to the sacred mountain where Zalmoxis dwelt in his cave, as an act of devotion to the gods."
+  pr_pilgrimage_type_roman:0 "Religious Pilgrimage"
+  pr_pilgrimage_type_roman_desc:0 "Undertake this pilgrimage to the temple of Jupiter on the Capitoline Hill, as an act of devotion to the gods."
   pr_pilgrimage_type_recreation:0 "Recreational Journey"
   pr_pilgrimage_type_recreation_desc:0 "Travel for curiosity and worldly experience rather than pure devotion."
 
@@ -167,6 +216,16 @@
   pr_delphi_pilgrimage_guest_memory_desc:0 "accompanied [host.GetName] on a pilgrimage to Delphi, seeking the wisdom of the oracle"
   pr_delphi_pilgrimage_guest_memory_desc_second_perspective:0 "you accompanied [host.GetName] on a pilgrimage to Delphi, seeking the wisdom of the oracle"
   pr_delphi_pilgrimage_guest_memory_desc_third_perspective:0 "[owner.GetName] accompanied [host.GetName] on a pilgrimage to Delphi, seeking the wisdom of the oracle"
+
+  # --- Capitoline Pilgrimage (Roman) ---
+  pr_capitoline_pilgrimage_host_memory:0 "led a pilgrimage to the Capitol in Rome to honour Jupiter"
+  pr_capitoline_pilgrimage_host_memory_desc:0 "led a pilgrimage to the Capitol in Rome to honour Jupiter"
+  pr_capitoline_pilgrimage_host_memory_desc_second_perspective:0 "you led a pilgrimage to the Capitol in Rome to honour Jupiter"
+  pr_capitoline_pilgrimage_host_memory_desc_third_perspective:0 "[owner.GetName] led a pilgrimage to the Capitol in Rome to honour Jupiter"
+  pr_capitoline_pilgrimage_guest_memory:0 "accompanied [host.GetName] on a pilgrimage to the Capitol in Rome"
+  pr_capitoline_pilgrimage_guest_memory_desc:0 "accompanied [host.GetName] on a pilgrimage to the Capitol in Rome"
+  pr_capitoline_pilgrimage_guest_memory_desc_second_perspective:0 "you accompanied [host.GetName] on a pilgrimage to the Capitol in Rome"
+  pr_capitoline_pilgrimage_guest_memory_desc_third_perspective:0 "[owner.GetName] accompanied [host.GetName] on a pilgrimage to the Capitol in Rome"
 
   # --- Vogtei Pilgrimage (Germanic) ---
   pr_vogtei_pilgrimage_host_memory:0 "led a pilgrimage to the Irminsul, the great world pillar, to honor the old gods"

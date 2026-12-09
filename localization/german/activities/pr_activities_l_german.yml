@@ -6,6 +6,10 @@
 
   # --- Saturnalia (Römisch) ---
   pr_activity_saturnalia:0 "Saturnalien"
+  pr_activity_saturnalia_host_an_a:0 "die"
+  pr_activity_saturnalia_selection_tooltip:0 "Die Saturnalien ausrichten, um Eure Beziehungen zu stärken"
+  pr_activity_saturnalia_predicted_cost:0 "Die Kosten dieses Festes werden vor allem durch die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_saturnalia_guest_help_text:0 "Alle eingeladenen [activity_guests|E] haben Gelegenheit, andere Teilnehmer zu treffen und deren [opinion|E] zu erhöhen."
   pr_activity_saturnalia_desc:0 "Ehre Saturn mit einem großen Fest des Schmausens, Glücksspiels und der Rollenumkehr — das fröhlichste der römischen Feiertage."
   pr_activity_saturnalia_phase_meal:0 "Das Saturnalienfest"
   pr_activity_saturnalia_phase_toast:0 "Trinksprüche auf Saturn"
@@ -15,6 +19,10 @@
 
   # --- Wintersonnenwende (Keltisch) ---
   pr_activity_winter_solstice:0 "Wintersonnenwendefest"
+  pr_activity_winter_solstice_host_an_a:0 "ein"
+  pr_activity_winter_solstice_selection_tooltip:0 "Ein Fest zur Wintersonnenwende ausrichten, um Eure Beziehungen zu stärken"
+  pr_activity_winter_solstice_predicted_cost:0 "Die Kosten dieses Festes werden vor allem durch die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_winter_solstice_guest_help_text:0 "Alle eingeladenen [activity_guests|E] haben Gelegenheit, andere Teilnehmer zu treffen und deren [opinion|E] zu erhöhen."
   pr_activity_winter_solstice_desc:0 "Versammle deine Sippe und Vasallen zu einem großen Fest, um die Wintersonnenwende, die längste Nacht des Jahres, zu feiern."
   pr_activity_winter_solstice_phase_meal:0 "Das Sonnenwendefest"
   pr_activity_winter_solstice_phase_toast:0 "Sonnenwendetrinksprüche"
@@ -24,6 +32,10 @@
 
   # --- Sommersonnenwende (Keltisch) ---
   pr_activity_summer_solstice:0 "Sommersonnenwendefest"
+  pr_activity_summer_solstice_host_an_a:0 "ein"
+  pr_activity_summer_solstice_selection_tooltip:0 "Ein Fest zur Sommersonnenwende ausrichten, um Eure Beziehungen zu stärken"
+  pr_activity_summer_solstice_predicted_cost:0 "Die Kosten dieses Festes werden vor allem durch die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_summer_solstice_guest_help_text:0 "Alle eingeladenen [activity_guests|E] haben Gelegenheit, andere Teilnehmer zu treffen und deren [opinion|E] zu erhöhen."
   pr_activity_summer_solstice_desc:0 "Feiere den Höhepunkt des Sommers mit einem großen Fest unter dem längsten Tag, zu Ehren der Sonne und der alten Götter."
   pr_activity_summer_solstice_phase_meal:0 "Das Mittsommerfest"
   pr_activity_summer_solstice_phase_toast:0 "Mittsommertrinksprüche"
@@ -33,6 +45,10 @@
 
   # --- Wintersonnenwende (Germanisch) ---
   pr_activity_winter_solstice_germanic:0 "Julfest"
+  pr_activity_winter_solstice_germanic_host_an_a:0 "ein"
+  pr_activity_winter_solstice_germanic_selection_tooltip:0 "Ein Julfest ausrichten, um Eure Beziehungen zu stärken"
+  pr_activity_winter_solstice_germanic_predicted_cost:0 "Die Kosten dieses Festes werden vor allem durch die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_winter_solstice_germanic_guest_help_text:0 "Alle eingeladenen [activity_guests|E] haben Gelegenheit, andere Teilnehmer zu treffen und deren [opinion|E] zu erhöhen."
   pr_activity_winter_solstice_germanic_desc:0 "Versammle dich um das Herdfeuer für ein großes Julfest, schwöre Eide und ehre die Götter während der dunkelsten Nächte des Winters."
   pr_activity_winter_solstice_germanic_phase_meal:0 "Das Julfest"
   pr_activity_winter_solstice_germanic_phase_toast:0 "Jul-Eide"
@@ -42,6 +58,10 @@
 
   # --- Sommersonnenwende (Germanisch) ---
   pr_activity_summer_solstice_germanic:0 "Mittsommer-Blot"
+  pr_activity_summer_solstice_germanic_host_an_a:0 "ein"
+  pr_activity_summer_solstice_germanic_selection_tooltip:0 "Ein Mittsommer-Blot ausrichten, um Eure Beziehungen zu stärken"
+  pr_activity_summer_solstice_germanic_predicted_cost:0 "Die Kosten dieses Festes werden vor allem durch die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_summer_solstice_germanic_guest_help_text:0 "Alle eingeladenen [activity_guests|E] haben Gelegenheit, andere Teilnehmer zu treffen und deren [opinion|E] zu erhöhen."
   pr_activity_summer_solstice_germanic_desc:0 "Halte ein großes Sommer-Blot ab — ein Fest des Opfers und der Feier, um die Götter auf dem Höhepunkt der Wachstumszeit zu ehren."
   pr_activity_summer_solstice_germanic_phase_meal:0 "Das Blot-Fest"
   pr_activity_summer_solstice_germanic_phase_toast:0 "Trinksprüche auf die Götter"
@@ -56,6 +76,9 @@
   # --- Kogaionon-Pilgerfahrt (Dako-Thrakisch) ---
   pr_pilgrimage_wrong_location_tt:0 "Nur die heilige Stätte selbst kann das Ziel dieser Pilgerfahrt sein"
   pr_activity_kogaionon_pilgrimage:0 "Pilgerfahrt nach Kogaionon"
+  pr_activity_kogaionon_pilgrimage_host_an_a:0 "eine"
+  pr_activity_kogaionon_pilgrimage_selection_tooltip:0 "Unternehmt eine [pilgrimage|E] nach Kogaionon, um Eure Hingabe an höhere Mächte ([GetPlayer.GetFaith.PantheonTerm]) zu beweisen"
+  pr_activity_kogaionon_pilgrimage_predicted_cost:0 "Die Kosten dieser Pilgerfahrt werden vor allem durch die Entfernung zur Heiligen Stätte sowie die ausgewählten [activity_options|E] bestimmt."
   pr_activity_kogaionon_pilgrimage_desc:0 "Reise zum heiligen Berg Kogaionon, dem heiligen Sitz des Zalmoxis, um mit dem Göttlichen zu kommunizieren."
   pr_activity_kogaionon_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Vajdahunyad, am Fuß des heiligen Berges Kogaionon."
   Pr_Kogaionon_close_req:0 "Dein [capital|E] liegt nahe Kogaionon (Hunyad)"
@@ -67,6 +90,9 @@
 
   # --- Uisneach-Pilgerfahrt (Keltisch) ---
   pr_activity_cnoc_uisnigh_pilgrimage:0 "Pilgerfahrt nach Uisneach"
+  pr_activity_cnoc_uisnigh_pilgrimage_host_an_a:0 "eine"
+  pr_activity_cnoc_uisnigh_pilgrimage_selection_tooltip:0 "Unternehmt eine [pilgrimage|E] nach Uisneach, um Eure Hingabe an höhere Mächte ([GetPlayer.GetFaith.PantheonTerm]) zu beweisen"
+  pr_activity_cnoc_uisnigh_pilgrimage_predicted_cost:0 "Die Kosten dieser Pilgerfahrt werden vor allem durch die Entfernung zur Heiligen Stätte sowie die ausgewählten [activity_options|E] bestimmt."
   pr_activity_cnoc_uisnigh_pilgrimage_desc:0 "Reise zum heiligen Hügel von Uisneach, dem Nabel Irlands, wo die Götter die Welt der Sterblichen treffen."
   pr_activity_cnoc_uisnigh_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Athlone, in die Grafschaft, in der sich der Hügel von Uisneach erhebt."
   Pr_cnoc_uisnigh_close_req:0 "Dein [capital|E] liegt nahe Uisneach (Athlone)"
@@ -78,6 +104,9 @@
 
   # --- Delphi-Pilgerfahrt (Hellenisch) ---
   pr_activity_delphi_pilgrimage:0 "Pilgerfahrt nach Delphi"
+  pr_activity_delphi_pilgrimage_host_an_a:0 "eine"
+  pr_activity_delphi_pilgrimage_selection_tooltip:0 "Unternehmt eine [pilgrimage|E] nach Delphi, um Eure Hingabe an höhere Mächte ([GetPlayer.GetFaith.PantheonTerm]) zu beweisen"
+  pr_activity_delphi_pilgrimage_predicted_cost:0 "Die Kosten dieser Pilgerfahrt werden vor allem durch die Entfernung zur Heiligen Stätte sowie die ausgewählten [activity_options|E] bestimmt."
   pr_activity_delphi_pilgrimage_desc:0 "Reise zum alten Orakel von Delphi, dem Nabel der Welt, um die Weisheit Apollos zu suchen."
   pr_activity_delphi_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Amfissa, unterhalb des Orakels von Delphi."
   Pr_delphi_close_req:0 "Dein [capital|E] liegt nahe Delphi (Böotien)"
@@ -87,8 +116,26 @@
   pr_activity_delphi_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt nach Delphi anführen."
   pr_activity_delphi_pilgrimage_conclusion_desc:0 "Deine Pilgerfahrt nach Delphi ist abgeschlossen. Das Orakel hat gesprochen."
 
+  # --- Kapitol-Pilgerfahrt (Römisch) ---
+  pr_activity_capitoline_pilgrimage:0 "Pilgerfahrt zum Kapitol"
+  pr_activity_capitoline_pilgrimage_host_an_a:0 "eine"
+  pr_activity_capitoline_pilgrimage_selection_tooltip:0 "Unternehmt eine [pilgrimage|E] zum Kapitol in Rom, um Eure Hingabe an höhere Mächte ([GetPlayer.GetFaith.PantheonTerm]) zu beweisen"
+  pr_activity_capitoline_pilgrimage_predicted_cost:0 "Die Kosten dieser Pilgerfahrt werden vor allem durch die Entfernung zur Heiligen Stätte sowie die ausgewählten [activity_options|E] bestimmt."
+  pr_activity_capitoline_pilgrimage_desc:0 "Steige in Rom auf den Kapitolshügel zum Tempel des Jupiter Optimus Maximus, der Juno und der Minerva. Sein vergoldetes Dach und seine Türen wurden vor langer Zeit geplündert, doch seine Ruinen krönen noch den Hügel."
+  pr_activity_capitoline_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Rom, auf den Kapitolshügel im Herzen der Stadt."
+  Pr_capitoline_close_req:0 "Dein [capital|E] liegt nahe Rom"
+  Pr_capitoline_long_distance_req:0 "Dein [capital|E] liegt in Süd- oder Westeuropa, Nordafrika oder dem Nahen Osten"
+  pr_local_capitoline_pilgrimage_phase:0 "Die heilige Reise"
+  pr_activity_capitoline_pilgrimage_province_desc:0 "Ein Ziel, das einer Pilgerfahrt zum Kapitol würdig ist."
+  pr_activity_capitoline_pilgrimage_host_desc:0 "Du wirst eine Pilgerfahrt zum Kapitol anführen."
+  pr_activity_capitoline_pilgrimage_guest_desc:0 "$activity_pilgrimage_guest_desc$"
+  pr_activity_capitoline_pilgrimage_conclusion_desc:0 "Deine Pilgerfahrt zum Kapitol ist abgeschlossen. Du hast Jupiter auf seinem Hügel geehrt."
+
   # --- Irminsul-Pilgerfahrt (Germanisch) ---
   pr_activity_vogtei_pilgrimage:0 "Pilgerfahrt zur Irminsul"
+  pr_activity_vogtei_pilgrimage_host_an_a:0 "eine"
+  pr_activity_vogtei_pilgrimage_selection_tooltip:0 "Unternehmt eine [pilgrimage|E] zur Irminsul, um Eure Hingabe an höhere Mächte ([GetPlayer.GetFaith.PantheonTerm]) zu beweisen"
+  pr_activity_vogtei_pilgrimage_predicted_cost:0 "Die Kosten dieser Pilgerfahrt werden vor allem durch die Entfernung zur Heiligen Stätte sowie die ausgewählten [activity_options|E] bestimmt."
   pr_activity_vogtei_pilgrimage_desc:0 "Reise zur großen Irminsul, der Weltsäule, die den Himmel trägt, um die alten germanischen Götter zu ehren."
   pr_activity_vogtei_pilgrimage_destination_selection:0 "Die Pilgerfahrt führt nach Mühlhausen, in das Land der Irminsul."
   Pr_vogtei_close_req:0 "Dein [capital|E] liegt nahe Paderborn"
@@ -102,13 +149,15 @@
   # PR Pilgerfahrt-Optionen
   # =============================================
   pr_pilgrimage_type_religious:0 "Religiöse Pilgerfahrt"
-  pr_pilgrimage_type_religious_desc:0 "Unternehme diese Pilgerfahrt als Akt der Hingabe an die Götter."
+  pr_pilgrimage_type_religious_desc:0 "Unternehme diese Pilgerfahrt zum Hügel von Uisneach, zum großen Katzenstein in seinem alten Erdwall, als Akt der Hingabe an die Götter."
   pr_pilgrimage_type_hellenic:0 "Religiöse Pilgerfahrt"
   pr_pilgrimage_type_hellenic_desc:0 "Unternehme diese Pilgerfahrt zum Heiligtum des Apollon als Akt der Hingabe an die Götter."
   pr_pilgrimage_type_germanic:0 "Religiöse Pilgerfahrt"
   pr_pilgrimage_type_germanic_desc:0 "Unternehme diese Pilgerfahrt zur Irminsul, der Säule, die die Welt trägt, als Akt der Hingabe an die Götter."
   pr_pilgrimage_type_dacian:0 "Religiöse Pilgerfahrt"
   pr_pilgrimage_type_dacian_desc:0 "Unternehme diese Pilgerfahrt zum heiligen Berg, in dessen Höhle Zalmoxis wohnte, als Akt der Hingabe an die Götter."
+  pr_pilgrimage_type_roman:0 "Religiöse Pilgerfahrt"
+  pr_pilgrimage_type_roman_desc:0 "Unternehme diese Pilgerfahrt zum Tempel des Jupiter auf dem Kapitolshügel als Akt der Hingabe an die Götter."
   pr_pilgrimage_type_recreation:0 "Erholungsreise"
   pr_pilgrimage_type_recreation_desc:0 "Reise aus Neugier und weltlicher Erfahrung statt aus reiner Hingabe."
 
@@ -152,6 +201,16 @@
   pr_delphi_pilgrimage_guest_memory_desc:0 "begleitete [host.GetName] auf einer Pilgerfahrt nach Delphi, um die Weisheit des Orakels zu suchen"
   pr_delphi_pilgrimage_guest_memory_desc_second_perspective:0 "du begleitetest [host.GetName] auf einer Pilgerfahrt nach Delphi, um die Weisheit des Orakels zu suchen"
   pr_delphi_pilgrimage_guest_memory_desc_third_perspective:0 "[owner.GetName] begleitete [host.GetName] auf einer Pilgerfahrt nach Delphi, um die Weisheit des Orakels zu suchen"
+
+  # --- Kapitol-Pilgerfahrt (Römisch) ---
+  pr_capitoline_pilgrimage_host_memory:0 "führte eine Pilgerfahrt zum Kapitol in Rom durch, um Jupiter zu ehren"
+  pr_capitoline_pilgrimage_host_memory_desc:0 "führte eine Pilgerfahrt zum Kapitol in Rom durch, um Jupiter zu ehren"
+  pr_capitoline_pilgrimage_host_memory_desc_second_perspective:0 "du führtest eine Pilgerfahrt zum Kapitol in Rom durch, um Jupiter zu ehren"
+  pr_capitoline_pilgrimage_host_memory_desc_third_perspective:0 "[owner.GetName] führte eine Pilgerfahrt zum Kapitol in Rom durch, um Jupiter zu ehren"
+  pr_capitoline_pilgrimage_guest_memory:0 "begleitete [host.GetName] auf einer Pilgerfahrt zum Kapitol in Rom"
+  pr_capitoline_pilgrimage_guest_memory_desc:0 "begleitete [host.GetName] auf einer Pilgerfahrt zum Kapitol in Rom"
+  pr_capitoline_pilgrimage_guest_memory_desc_second_perspective:0 "du begleitetest [host.GetName] auf einer Pilgerfahrt zum Kapitol in Rom"
+  pr_capitoline_pilgrimage_guest_memory_desc_third_perspective:0 "[owner.GetName] begleitete [host.GetName] auf einer Pilgerfahrt zum Kapitol in Rom"
 
   # --- Irminsul-Pilgerfahrt (Germanisch) ---
   pr_vogtei_pilgrimage_host_memory_desc:0 "führte eine Pilgerfahrt zur Irminsul durch, der großen Weltsäule, um die alten Götter zu ehren"

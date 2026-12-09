@@ -1431,6 +1431,479 @@ pr_activity_delphi_pilgrimage = {
 	}
 }
 
+# Capitoline Hill, Rome: the temple of Jupiter Optimus Maximus
+pr_activity_capitoline_pilgrimage = {
+	is_shown = {
+		highest_held_title_tier > tier_barony
+		is_landed = yes
+		pr_is_cultus_deorum_trigger = yes # Cultus Deorum, not Etruscan
+		OR = {
+			title:c_roma_urbs = {
+				squared_distance = {
+					target = root.capital_province
+					value <= squared_distance_small
+				}
+			}
+			capital_province = {
+				OR = { # the lands of the Roman rites (#65)
+					geographical_region = world_europe_south
+					geographical_region = world_europe_west
+					geographical_region = world_africa_north
+					geographical_region = world_middle_east
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			is_at_war = no
+			short_term_gold >= PR_activity_cost
+		}
+	}
+
+	can_start = {
+		pr_is_cultus_deorum_trigger = yes # Cultus Deorum, not Etruscan
+		OR = {
+			custom_description = {
+				text = Pr_capitoline_close_req
+				title:c_roma_urbs = {
+					squared_distance = {
+						target = root.capital_province
+						value <= squared_distance_small
+					}
+				}
+			}
+
+			custom_description = {
+				text = Pr_capitoline_long_distance_req
+				capital_province = {
+					OR = { # the lands of the Roman rites (#65)
+						geographical_region = world_europe_south
+						geographical_region = world_europe_west
+						geographical_region = world_africa_north
+						geographical_region = world_middle_east
+					}
+				}
+			}
+		}
+	}
+
+	can_start_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	is_valid = {
+		pr_pilgrimage_is_valid_trigger = yes
+	}
+
+	on_invalidated = {
+		pr_pilgrimage_on_invalidated_effect = yes
+	}
+
+	on_host_death = {
+		pr_pilgrimage_on_host_death_effect = yes
+	}
+
+	province_filter = all
+	ai_province_filter = realm
+	wait_time_before_start = { days = 14 }
+
+	###################
+	# OPTIONS
+	###################
+
+	special_option_category = special_type
+
+	options = {
+		#########
+		# TYPE OF VISIT
+		#########
+		special_type = {
+			# own option so the Capitol has its own illustration in activity_types/
+			pr_pilgrimage_type_roman = {
+				default = yes
+				ai_will_do = {
+					value = 10
+					if = {
+						limit = {
+							has_trait = zealous
+						}
+						add = 5
+					}
+					if = {
+						limit = {
+							has_trait = diligent
+						}
+						add = 5
+					}
+				}
+			}
+			# pr_pilgrimage_type_recreation = {
+			# 	ai_will_do = {
+			# 		value = 10
+			# 		if = {
+			# 			limit = {
+			# 				has_trait = ambitious
+			# 			}
+			# 			add = 5
+			# 		}
+			# 		if = {
+			# 			limit = {
+			# 				has_trait = humble
+			# 			}
+			# 			add = 5
+			# 		}
+			# 	}
+			# }
+		}
+
+	}
+
+	###################
+	# PHASES
+	###################
+
+	phases = {
+
+		pr_local_capitoline_pilgrimage_phase = {
+			is_predefined = yes
+
+			on_phase_active = {
+				# no arrival event yet
+			}
+			on_end = {
+			}
+		}
+	}
+
+	max_guest_arrival_delay_time = { months = 1 }
+
+	# desc is only shown in debug AI watch window
+	ai_will_do = pr_pilgrimage_ai_will_do_value
+
+	ai_check_interval = 60
+
+	ai_will_select_province = pr_pilgrimage_ai_will_select_province_value
+
+	is_location_valid = {
+		# Rome: the Capitoline Hill lies in the city (c_roma_urbs, b_roma), not in the Vatican (vanilla holy site rome)
+		pr_pilgrimage_is_location_valid_trigger = { BARONY = b_roma }
+	}
+
+	max_province_icons = 1
+
+	province_score = {
+		add = 0
+		# Actual location
+		if = {
+			limit = {
+				county ?= title:c_roma_urbs
+			}
+			add = 100
+		}
+	}
+
+	cost = {  # 1.20: must be a block (was the pseudo script value pr_pilgrimage_cost_value)
+		gold = {
+			add = {
+				value = PR_activity_cost
+				desc = hunt_base_cost
+			}
+		}
+	}
+
+	ui_predicted_cost = {
+		gold = {
+			value = PR_activity_cost
+			# Make it a multiple of 5 (rounded up)
+			divide = 5
+			ceiling = yes
+			multiply = 5
+		}
+	}
+	cooldown = { days = 3650 }
+
+	###################
+	# ACTIVITY-SPECIFIC PULSES
+	###################
+
+	pulse_actions = {
+
+	}
+
+	# on_start = {
+	# }
+
+	on_enter_passive_state = {
+		pr_pilgrimage_on_enter_passive_state_effect = yes
+	}
+
+	###################
+	# GUEST HANDLING
+	###################
+
+	max_guests = 10
+
+	guest_invite_rules = {
+		rules = {
+			# Relations.
+			2 = activity_invite_rule_lovers
+			2 = activity_invite_rule_rivals_if_appropriate
+
+			# Family.
+			3 = activity_invite_rule_extended_family
+
+			# Misc landless.
+			5 = activity_invite_rule_knights
+
+			# MP
+			6 = activity_invite_mp
+		}
+		defaults = {
+			1 = activity_invite_rule_friends
+			1 = activity_invite_rule_close_family
+			3 = activity_invite_rule_courtiers
+			4 = activity_invite_rule_guests
+			1 = activity_invite_spouses
+		}
+	}
+
+	can_be_activity_guest = {
+		pr_pilgrimage_can_be_activity_guest_trigger = yes
+	}
+
+	host_intents = {
+
+		intents = { pr_local_pilgrimage_worship_intent pr_local_pilgrimage_curiosity_intent }
+		default = pr_local_pilgrimage_worship_intent
+	}
+
+	guest_intents = {
+		intents = { pr_local_pilgrimage_worship_intent pr_local_pilgrimage_curiosity_intent }
+		default = pr_local_pilgrimage_worship_intent
+	}
+
+	guest_join_chance = {
+		base = 10
+		base_activity_modifier = yes
+
+		# Scripted Modifiers
+		activity_guest_shared_ai_accept_modifier = yes
+	}
+
+	on_complete = {
+		if = {
+			limit = { this = scope:host }
+			create_character_memory = {
+				type = pr_capitoline_pilgrimage_host_memory
+			}
+		}
+		else = {
+			create_character_memory = {
+				type = pr_capitoline_pilgrimage_guest_memory
+				participants = {
+					host = scope:host
+				}
+			}
+		}
+	}
+
+	#################
+	#
+	# TRAVEL
+	#
+	#################
+
+	# vanilla sets this explicitly for every activity; without it: "missing Header Background texture" (#187)
+	header_background = "gfx/interface/illustrations/activity_header_backgrounds/pr_activity_capitoline_pilgrimage.dds"
+
+	# Travel
+	background = {
+		trigger = {
+			NOT = { scope:host.location = scope:activity.activity_location }
+		}
+		texture = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+		environment = "environment_travel_hills_settlement"
+		ambience = "event:/SFX/Events/Backgrounds/fields_farms_day"
+	}
+
+
+	#################
+	#
+	# ARRIVED
+	#
+	#################
+
+	#Fallback
+	background = {
+		texture = "gfx/interface/illustrations/event_scenes/pr_temple_jupiter.dds"
+		environment = "environment_event_temple"
+		ambience = "event:/SFX/Events/Backgrounds/temple_generic"
+	}
+
+
+	window_characters = {
+
+		guest = {
+			camera = camera_body
+
+			effect = {
+				every_attending_character = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						scope:character = {
+							has_trait = zealous
+						}
+					}
+					animation = { personality_zealous personality_honorable }
+				}
+				triggered_animation = {
+					trigger = {
+						scope:character = {
+							OR = {
+								has_trait = cynical
+								has_trait = lazy
+							}
+						}
+					}
+					animation = { boredom eyeroll }
+				}
+				animation = personality_content
+			}
+		}
+
+		guest = {
+			camera = camera_body
+
+			effect = {
+				every_attending_character = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						scope:character = {
+							has_trait = zealous
+						}
+					}
+					animation = { personality_zealous personality_honorable }
+				}
+				triggered_animation = {
+					trigger = {
+						scope:character = {
+							OR = {
+								has_trait = cynical
+								has_trait = lazy
+							}
+						}
+					}
+					animation = { boredom eyeroll }
+				}
+				animation = personality_compassionate
+			}
+		}
+
+		host = {
+			camera = camera_body
+
+			effect = {
+				if = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+					}
+					scope:host = {
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				triggered_animation = {
+					trigger = {
+						scope:character = {
+							OR = {
+								has_trait = cynical
+								has_trait = lazy
+							}
+						}
+					}
+					animation = { boredom eyeroll }
+				}
+				animation = personality_zealous
+			}
+		}
+
+		travel_host = {
+			camera = camera_body
+
+			effect = {
+				if = {
+					limit = {
+						NOT = {
+							scope:host.location = scope:activity.activity_location
+						}
+					}
+					scope:host = {
+						add_to_list = characters
+					}
+				}
+			}
+
+			scripted_animation = {
+				animation = jockey_walk
+			}
+		}
+
+		guest = {
+			camera = camera_body
+
+			effect = {
+				every_attending_character = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+
+			scripted_animation = {
+				animation = jockey_walk
+			}
+		}
+
+		guest = {
+			camera = camera_body
+
+			effect = {
+				every_attending_character = {
+					limit = {
+						scope:host.location = scope:activity.activity_location
+					}
+					add_to_list = characters
+				}
+			}
+
+			scripted_animation = {
+				animation = jockey_walk
+			}
+		}
+	}
+}
+
 #Opfermoor Vogtei  Vogtei
 pr_activity_vogtei_pilgrimage = {
 	is_shown = {
